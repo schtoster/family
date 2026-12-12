@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planning de Côme</title>
+  <style>
+    /* =====================================================================
+       THÈMES : NUIT VIOLETTE (DARK) & BENTO SOBRE (LIGHT)
+       ===================================================================== */
+    :root {
+      --bg: #070811;
+      --bg-glow:
+        radial-gradient(ellipse 72% 40% at 50% -6%, rgba(124, 58, 237, 0.24), transparent 70%),
+        radial-gradient(circle at 15% 25%, rgba(79, 70, 229, 0.12), transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(168, 85, 247, 0.10), transparent 45%);
+      --surface: rgba(18, 21, 40, 0.88);
+      --surface-elevated: rgba(25, 29, 54, 0.96);
+      --border: rgba(148, 163, 255, 0.18);
+      --border-strong: rgba(167, 139, 250, 0.5);
+      --text: #f3f4fa;
+      --text-muted: #9da3c4;
+      --text-soft: #6b7296;
+      --accent: #9b6bff;
+      --accent-soft: rgba(155, 107, 255, 0.2);
+      --lamb-bg: rgba(56, 189, 248, 0.14);
+      --lamb-border: rgba(56, 189, 248, 0.42);
+      --lamb-text: #7dd3fc;
+      --tourc-bg: rgba(251, 146, 60, 0.14);
+      --tourc-border: rgba(251, 146, 60, 0.42);
+      --tourc-text: #fdba74;
+      --vac-bg: rgba(250, 204, 21, 0.08);
+      --ferie-bg: rgba(244, 114, 182, 0.10);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+      --backdrop: rgba(4, 5, 12, 0.72);
+    }
+
+    body[data-theme="light"] {
+      --bg: #f4f1ea;
+      --bg-glow: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.7), transparent 65%);
+      --surface: #fcfbf8;
+      --surface-elevated: #ffffff;
+      --border: #d8d1c5;
+      --border-strong: #2b2623;
+      --text: #231f1d;
+      --text-muted: #5c544e;
+      --text-soft: #877d75;
+      --accent: #3f51b5;
+      --accent-soft: rgba(63, 81, 181, 0.11);
+      --lamb-bg: #e3f2fd;
+      --lamb-border: #90caf9;
+      --lamb-text: #1565c0;
+      --tourc-bg: #fff3e0;
+      --tourc-border: #ffcc80;
+      --tourc-text: #bf360c;
+      --vac-bg: #fffde7;
+      --ferie-bg: #fce4ec;
+      --shadow: 0 4px 16px rgba(35, 31, 29, 0.06);
+      --backdrop: rgba(35, 31, 29, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      color: var(--text);
+      padding: 14px;
+      line-height: 1.4;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    /* =====================================================================
+       EN-TÊTE & CONTRÔLES
+       ===================================================================== */
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn,
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn {
+      background: var(--surface-elevated);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .seg-btn:hover,
+    .nav-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .seg-btn.active {
+      background: var(--accent-soft);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .period-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .period-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .dot-lamb { background: var(--lamb-border); }
+    .dot-tourc { background: var(--tourc-border); }
+    .dot-vac { background: #eab308; }
+    .dot-ferie { background: #ec4899; }
+
+    /* =====================================================================
+       GRILLES SEMAINE & MOIS (RESPONSIVE)
+       ===================================================================== */
+    .grid-week {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-month {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .weekday-headers {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .weekday-header {
+      text-align: center;
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+      padding: 4px 0;
+    }
+
+    .day-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 10px;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    body[data-view="month"] .day-card {
+      min-height: 118px;
+      padding: 8px;
+      border-radius: 12px;
+    }
+
+    .day-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .day-card.is-vacances {
+      background: var(--vac-bg);
+    }
+
+    .day-card.is-ferie {
+      background: var(--ferie-bg);
+    }
+
+    .day-card.is-empty {
+      opacity: 0.35;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .day-card.is-empty:hover {
+      transform: none;
+      border-color: var(--border);
+    }
+
+    .day-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .day-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .day-sub {
+      font-size: 0.68rem;
+      color: var(--text-soft);
+    }
+
+    .day-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .week-badge {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--text-muted);
+    }
+
+    .edit-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .edit-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .edit-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .loc-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+
+    .loc-pill.lamb {
+      background: var(--lamb-bg);
+      border-color: var(--lamb-border);
+      color: var(--lamb-text);
+    }
+
+    .loc-pill.tourc {
+      background: var(--tourc-bg);
+      border-color: var(--tourc-border);
+      color: var(--tourc-text);
+    }
+
+    .arrival-tag {
+      font-size: 0.65rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .mini-tag {
+      font-size: 0.64rem;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .notes-preview {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: auto;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .note-line {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .note-line strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Tablette & Mobile */
+    @media (max-width: 960px) {
+      .grid-week {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      body[data-view="month"] .weekday-headers,
+      body[data-view="month"] .grid-month {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 10px;
+      }
+      .grid-week,
+      body[data-view="month"] .weekday-headers,
+      body[data-view="month"] .grid-month {
+        grid-template-columns: 1fr;
+      }
+      .day-card,
+      body[data-view="month"] .day-card {
+        min-height: auto;
+      }
+    }
+
+    /* =====================================================================
+       MODALE D'ÉDITION (NOTES + SWITCH T/B)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-right: 44px;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .modal-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Petit badge T/B dans un coin de la frame */
+    .code-switch-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      title: "Cliquer pour basculer T / B";
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .field input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--border-strong);
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn-secondary,
+    .btn-primary {
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .state-box {
+      text-align: center;
+      padding: 40px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.8rem;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.18s ease;
+      pointer-events: none;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body data-theme="dark" data-view="week">
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Côme — Planning</h1>
+        <p>Clic sur le jour : change le lieu · Crayon : notes &amp; code T/B</p>
+      </div>
+
+      <div class="controls">
+        <div class="seg-group" role="group" aria-label="Vue">
+          <button type="button" class="seg-btn active" data-view-val="week">Semaine</button>
+          <button type="button" class="seg-btn" data-view-val="month">Mois</button>
+        </div>
+
+        <div class="seg-group" role="group" aria-label="Thème">
+          <button type="button" class="seg-btn active" data-theme-val="dark">Sombre</button>
+          <button type="button" class="seg-btn" data-theme-val="light">Clair</button>
+        </div>
+
+        <button type="button" class="nav-btn" id="todayBtn">Aujourd'hui</button>
+        <button type="button" class="nav-btn" id="prevBtn">←</button>
+        <button type="button" class="nav-btn" id="nextBtn">→</button>
+      </div>
+    </header>
+
+    <div class="period-bar">
+      <div class="period-title" id="periodTitle">Chargement...</div>
+      <div class="legend">
+        <span class="legend-item"><span class="dot dot-lamb"></span>Lambersart</span>
+        <span class="legend-item"><span class="dot dot-tourc"></span>Tourcoing</span>
+        <span class="legend-item"><span class="dot dot-vac"></span>Vacances (Zone B)</span>
+        <span class="legend-item"><span class="dot dot-ferie"></span>Jour férié</span>
+      </div>
+    </div>
+
+    <div class="weekday-headers" id="weekdayHeaders"></div>
+    <main id="calendarContainer">
+      <div class="state-box">Chargement du planning...</div>
+    </main>
+  </div>
+
+  <!-- Fenêtre d'édition des notes + switch T/B -->
+  <div class="modal-backdrop" id="noteModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="code-switch-btn" id="modalCodeBtn" title="Cliquer pour basculer T / B">
+        Code : T
+      </button>
+
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="modalTitle">Jour</h2>
+          <p class="modal-sub" id="modalSub"></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="notePaola">Paola (Maman)</label>
+        <input type="text" id="notePaola" placeholder="Ex. week-end, déplacement..." />
+      </div>
+
+      <div class="field">
+        <label for="noteThomas">Thomas (Papa)</label>
+        <input type="text" id="noteThomas" placeholder="Ex. rando, télétravail..." />
+      </div>
+
+      <div class="field">
+        <label for="noteNoe">Noé (19 ans)</label>
+        <input type="text" id="noteNoe" placeholder="Ex. permission, Colmar..." />
+      </div>
+
+      <div class="field">
+        <label for="noteCome">Côme (15 ans)</label>
+        <input type="text" id="noteCome" placeholder="Ex. piano, forge, sortie..." />
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="cancelModalBtn">Annuler</button>
+        <button type="button" class="btn-primary" id="saveModalBtn">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycby-KZFq2MFJkIP7v4WVLJvx6Wfx5z0We-qqZ3K3SFcZwL4tQY_dePlwEYXDlg6GoecH/exec';
+    const STORAGE_KEY = 'come_planning_prefs_v1';
+
+    const state = {
+      theme: 'dark',
+      view: 'week',
+      days: [],
+      byDateKey: new Map(),
+      anchorDateKey: '',
+      editingRowIndex: null,
+      editingCode: 'T'
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function apiGet(params) {
+      const qs = new URLSearchParams(params).toString();
+      return fetch(`${API_URL}?${qs}`).then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(data => {
+        if (data && data.error) throw new Error(data.error);
+        return data;
+      });
+    }
+
+    function formatLocationLabel(loc) {
+      if (loc === 'Tourc.') return 'Tourcoing';
+      if (loc === 'Lamb.') return 'Lambersart';
+      return 'À définir';
+    }
+
+    function parseIsoDate(dateKey) {
+      const [y, m, d] = dateKey.split('-').map(Number);
+      return new Date(Date.UTC(y, m - 1, d));
+    }
+
+    function toIsoDate(dateObj) {
+      const y = dateObj.getUTCFullYear();
+      const m = String(dateObj.getUTCMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getUTCDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDays(dateKey, delta) {
+      const dt = parseIsoDate(dateKey);
+      dt.setUTCDate(dt.getUTCDate() + delta);
+      return toIsoDate(dt);
+    }
+
+    function getMondayOfWeek(dateKey) {
+      const dt = parseIsoDate(dateKey);
+      const day = dt.getUTCDay(); // 0 = dim, 1 = lun ...
+      const diff = day === 0 ? -6 : 1 - day;
+      dt.setUTCDate(dt.getUTCDate() + diff);
+      return toIsoDate(dt);
+    }
+
+    function initDefaultAnchor() {
+      const now = new Date();
+      const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      if (state.byDateKey.has(todayIso)) {
+        state.anchorDateKey = todayIso;
+      } else if (state.days.length) {
+        state.anchorDateKey = state.days[0].dateKey;
+      }
+    }
+
+    function loadData() {
+      apiGet({ action: 'data' })
+        .then(data => {
+          state.days = data.days || [];
+          state.byDateKey.clear();
+          state.days.forEach(d => {
+            if (d.dateKey) state.byDateKey.set(d.dateKey, d);
+          });
+          if (!state.anchorDateKey) initDefaultAnchor();
+          render();
+        })
+        .catch(err => {
+          document.getElementById('calendarContainer').innerHTML =
+            `<div class="state-box">Erreur de chargement : ${escapeHtml(err.message || err)}</div>`;
+        });
+    }
+
+    function getPreviousDayItem(dateKey) {
+      const prevKey = addDays(dateKey, -1);
+      return state.byDateKey.get(prevKey) || null;
+    }
+
+    function renderDayCard(item, isPlaceholder = false) {
+      if (isPlaceholder || !item) {
+        return `<div class="day-card is-empty"></div>`;
+      }
+
+      const isTourc = item.location === 'Tourc.';
+      const locClass = isTourc ? 'tourc' : 'lamb';
+      const locLabel = formatLocationLabel(item.location);
+      const prev = getPreviousDayItem(item.dateKey);
+      const arrivedYesterday = prev && prev.location && item.location && prev.location !== item.location;
+
+      const classes = ['day-card'];
+      if (item.isVacances) classes.push('is-vacances');
+      if (item.isFerie) classes.push('is-ferie');
+
+      const noteLines = [];
+      if (item.notes.paola) noteLines.push(`<div class="note-line"><strong>Paola :</strong> ${escapeHtml(item.notes.paola)}</div>`);
+      if (item.notes.thomas) noteLines.push(`<div class="note-line"><strong>Thomas :</strong> ${escapeHtml(item.notes.thomas)}</div>`);
+      if (item.notes.noe) noteLines.push(`<div class="note-line"><strong>Noé :</strong> ${escapeHtml(item.notes.noe)}</div>`);
+      if (item.notes.come) noteLines.push(`<div class="note-line"><strong>Côme :</strong> ${escapeHtml(item.notes.come)}</div>`);
+
+      return `
+        <article class="${classes.join(' ')}" data-row="${item.rowIndex}" onclick="handleCardClick(${item.rowIndex}, event)">
+          <div class="day-top">
+            <div>
+              <div class="day-date">${escapeHtml(item.dateLabel || item.dateKey)}</div>
+              <div class="day-sub">${escapeHtml(item.dayLabel)}</div>
+            </div>
+            <div class="day-actions">
+              ${item.weekNum ? `<span class="week-badge">S${escapeHtml(item.weekNum)}</span>` : ''}
+              <button type="button" class="edit-btn" title="Modifier les notes et le code T/B" onclick="openModal(${item.rowIndex}, event)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="loc-pill ${locClass}">
+            <span>${escapeHtml(locLabel)}</span>
+            ${arrivedYesterday ? `<span class="arrival-tag">Arrivé hier</span>` : ''}
+          </div>
+
+          ${(item.isFerie || item.isVacances) ? `
+            <div class="tags-row">
+              ${item.isFerie ? `<span class="mini-tag">Férié</span>` : ''}
+              ${item.isVacances ? `<span class="mini-tag">Vacances B</span>` : ''}
+            </div>
+          ` : ''}
+
+          ${noteLines.length ? `<div class="notes-preview">${noteLines.join('')}</div>` : ''}
+        </article>
+      `;
+    }
+
+    function render() {
+      document.body.setAttribute('data-theme', state.theme);
+      document.body.setAttribute('data-view', state.view);
+
+      document.querySelectorAll('[data-theme-val]').forEach(b => {
+        b.classList.toggle('active', b.dataset.themeVal === state.theme);
+      });
+      document.querySelectorAll('[data-view-val]').forEach(b => {
+        b.classList.toggle('active', b.dataset.viewVal === state.view);
+      });
+
+      const headersEl = document.getElementById('weekdayHeaders');
+      const container = document.getElementById('calendarContainer');
+      const titleEl = document.getElementById('periodTitle');
+
+      if (!state.anchorDateKey) {
+        headersEl.innerHTML = '';
+        container.innerHTML = '<div class="state-box">Aucune donnée de planning trouvée.</div>';
+        return;
+      }
+
+      if (state.view === 'week') {
+        headersEl.innerHTML = '';
+        const mondayKey = getMondayOfWeek(state.anchorDateKey);
+        const weekKeys = Array.from({ length: 7 }, (_, i) => addDays(mondayKey, i));
+        const firstItem = state.byDateKey.get(weekKeys[0]);
+        const weekNumLabel = firstItem && firstItem.weekNum ? ` · Semaine ${firstItem.weekNum}` : '';
+        titleEl.textContent = `${weekKeys[0]} → ${weekKeys[6]}${weekNumLabel}`;
+
+        container.className = 'grid-week';
+        container.innerHTML = weekKeys.map(k => renderDayCard(state.byDateKey.get(k) || {
+          rowIndex: 0,
+          dateKey: k,
+          dateLabel: k,
+          dayLabel: '',
+          location: '',
+          weekNum: '',
+          notes: {},
+          code: 'T',
+          isVacances: false,
+          isFerie: false
+        }, !state.byDateKey.has(k))).join('');
+      } else {
+        const dt = parseIsoDate(state.anchorDateKey);
+        const year = dt.getUTCFullYear();
+        const month = dt.getUTCMonth(); // 0..11
+        const monthName = new Date(Date.UTC(year, month, 1)).toLocaleDateString('fr-FR', {
+          month: 'long',
+          year: 'numeric',
+          timeZone: 'UTC'
+        });
+        titleEl.textContent = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+
+        const weekdays = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+        headersEl.innerHTML = weekdays.map(w => `<div class="weekday-header">${w}</div>`).join('');
+
+        const firstOfMonth = new Date(Date.UTC(year, month, 1));
+        const lastOfMonth = new Date(Date.UTC(year, month + 1, 0));
+        const startDay = firstOfMonth.getUTCDay();
+        const leadingBlanks = startDay === 0 ? 6 : startDay - 1;
+
+        const cells = [];
+        for (let i = 0; i < leadingBlanks; i++) {
+          cells.push(renderDayCard(null, true));
+        }
+
+        for (let day = 1; day <= lastOfMonth.getUTCDate(); day++) {
+          const k = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const item = state.byDateKey.get(k);
+          cells.push(renderDayCard(item || {
+            rowIndex: 0,
+            dateKey: k,
+            dateLabel: String(day),
+            dayLabel: '',
+            location: '',
+            weekNum: '',
+            notes: {},
+            code: 'T',
+            isVacances: false,
+            isFerie: false
+          }, !item));
+        }
+
+        container.className = 'grid-month';
+        container.innerHTML = cells.join('');
+      }
+    }
+
+    function handleCardClick(rowIndex, event) {
+      if (!rowIndex) return;
+      if (event.target.closest('.edit-btn')) return;
+
+      const item = state.days.find(d => d.rowIndex === rowIndex);
+      if (!item) return;
+
+      const nextLoc = item.location === 'Tourc.' ? 'Lamb.' : 'Tourc.';
+      item.location = nextLoc;
+      render();
+
+      apiGet({
+        action: 'location',
+        rowIndex: String(rowIndex),
+        location: nextLoc
+      })
+        .then(() => showToast(`Lieu mis à jour : ${formatLocationLabel(nextLoc)}`))
+        .catch(() => showToast('Erreur lors du changement de lieu'));
+    }
+
+    function openModal(rowIndex, event) {
+      if (event) event.stopPropagation();
+      const item = state.days.find(d => d.rowIndex === rowIndex);
+      if (!item) return;
+
+      state.editingRowIndex = rowIndex;
+      state.editingCode = item.code === 'B' ? 'B' : 'T';
+
+      document.getElementById('modalTitle').textContent = `${item.dayLabel} ${item.dateLabel || item.dateKey}`;
+      document.getElementById('modalSub').textContent = `Lieu actuel : ${formatLocationLabel(item.location)}`;
+      document.getElementById('modalCodeBtn').textContent = `Code : ${state.editingCode}`;
+
+      document.getElementById('notePaola').value = item.notes.paola || '';
+      document.getElementById('noteThomas').value = item.notes.thomas || '';
+      document.getElementById('noteNoe').value = item.notes.noe || '';
+      document.getElementById('noteCome').value = item.notes.come || '';
+
+      document.getElementById('noteModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('noteModal').classList.remove('open');
+      state.editingRowIndex = null;
+    }
+
+    // Clic sur le petit badge T / B : bascule T <-> B et sauvegarde
+    document.getElementById('modalCodeBtn').addEventListener('click', () => {
+      state.editingCode = state.editingCode === 'T' ? 'B' : 'T';
+      document.getElementById('modalCodeBtn').textContent = `Code : ${state.editingCode}`;
+
+      const item = state.days.find(d => d.rowIndex === state.editingRowIndex);
+      if (item) {
+        item.code = state.editingCode;
+        apiGet({
+          action: 'code',
+          rowIndex: String(item.rowIndex),
+          code: state.editingCode
+        })
+          .then(() => showToast(`Code enregistré : ${state.editingCode}`))
+          .catch(() => showToast('Erreur code T/B'));
+      }
+    });
+
+    document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+    document.getElementById('noteModal').addEventListener('click', e => {
+      if (e.target.id === 'noteModal') closeModal();
+    });
+
+    document.getElementById('saveModalBtn').addEventListener('click', () => {
+      const rowIndex = state.editingRowIndex;
+      const item = state.days.find(d => d.rowIndex === rowIndex);
+      if (!item) return;
+
+      const updatedNotes = {
+        paola: document.getElementById('notePaola').value.trim(),
+        thomas: document.getElementById('noteThomas').value.trim(),
+        noe: document.getElementById('noteNoe').value.trim(),
+        come: document.getElementById('noteCome').value.trim()
+      };
+
+      item.notes = updatedNotes;
+      item.code = state.editingCode;
+      closeModal();
+      render();
+
+      apiGet({
+        action: 'notes',
+        rowIndex: String(rowIndex),
+        paola: updatedNotes.paola,
+        thomas: updatedNotes.thomas,
+        noe: updatedNotes.noe,
+        come: updatedNotes.come
+      })
+        .then(() => showToast('Notes enregistrées'))
+        .catch(() => showToast('Erreur lors de l\'enregistrement'));
+    });
+
+    document.querySelectorAll('[data-theme-val]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.theme = btn.dataset.themeVal;
+        savePrefs();
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-view-val]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.view = btn.dataset.viewVal;
+        savePrefs();
+        render();
+      });
+    });
+
+    document.getElementById('todayBtn').addEventListener('click', () => {
+      initDefaultAnchor();
+      render();
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (!state.anchorDateKey) return;
+      if (state.view === 'week') {
+        state.anchorDateKey = addDays(state.anchorDateKey, -7);
+      } else {
+        const dt = parseIsoDate(state.anchorDateKey);
+        state.anchorDateKey = toIsoDate(new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() - 1, 1)));
+      }
+      render();
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (!state.anchorDateKey) return;
+      if (state.view === 'week') {
+        state.anchorDateKey = addDays(state.anchorDateKey, 7);
+      } else {
+        const dt = parseIsoDate(state.anchorDateKey);
+        state.anchorDateKey = toIsoDate(new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + 1, 1)));
+      }
+      render();
+    });
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ theme: state.theme, view: state.view }));
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    try {
+      const prefs = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      if (prefs.theme === 'light' || prefs.theme === 'dark') state.theme = prefs.theme;
+      if (prefs.view === 'week' || prefs.view === 'month') state.view = prefs.view;
+    } catch (e) {}
+
+    render();
+    loadData();
+  </script>
+</body>
+</html>
