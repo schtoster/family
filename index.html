@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Planning de Côme</title>
+  <title>planning</title>
   <style>
     /* =====================================================================
        THÈMES : NUIT VIOLETTE (DARK) & BENTO SOBRE (LIGHT)
@@ -29,9 +29,9 @@
       --tourc-bg: rgba(251, 146, 60, 0.14);
       --tourc-border: rgba(251, 146, 60, 0.42);
       --tourc-text: #fdba74;
-      /* Code couleur marqué pour vacances & jours fériés */
-      --special-bg: rgba(245, 158, 11, 0.17);
-      --special-border: rgba(245, 158, 11, 0.52);
+      /* Mode sombre : rose/violet pour vacances & jours fériés */
+      --special-bg: rgba(217, 70, 239, 0.16);
+      --special-border: rgba(232, 121, 249, 0.48);
       --shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
       --backdrop: rgba(4, 5, 12, 0.72);
     }
@@ -54,9 +54,9 @@
       --tourc-bg: #fff3e0;
       --tourc-border: #ffcc80;
       --tourc-text: #bf360c;
-      /* Code couleur marqué pour vacances & jours fériés */
-      --special-bg: #fde68a;
-      --special-border: #d97706;
+      /* Mode clair : gris sable pour vacances & jours fériés */
+      --special-bg: #e6e1d6;
+      --special-border: #b8afa0;
       --shadow: 0 4px 16px rgba(35, 31, 29, 0.06);
       --backdrop: rgba(35, 31, 29, 0.42);
     }
@@ -79,7 +79,7 @@
     }
 
     .container {
-      max-width: 1360px;
+      max-width: 1380px;
       margin: 0 auto;
     }
 
@@ -100,15 +100,37 @@
       margin-bottom: 16px;
     }
 
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     .brand h1 {
       font-size: 1.2rem;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
 
-    .brand p {
-      font-size: 0.78rem;
+    .sheet-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 600;
       color: var(--text-muted);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+
+    .sheet-link:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
     }
 
     .controls {
@@ -116,6 +138,16 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+    }
+
+    .mobile-view-group {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-view-group {
+        display: inline-flex;
+      }
     }
 
     .seg-group {
@@ -197,25 +229,19 @@
     .dot-special { background: var(--special-border); }
 
     /* =====================================================================
-       GRILLES SEMAINE & MOIS (RESPONSIVE)
+       GRILLE MENSUELLE DESKTOP (AVEC EN-TÊTE DE SEMAINE PAR LIGNE)
        ===================================================================== */
-    .grid-week {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .grid-month {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
+    .month-board {
+      display: flex;
+      flex-direction: column;
       gap: 8px;
     }
 
     .weekday-headers {
       display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
+      grid-template-columns: 44px repeat(7, minmax(0, 1fr));
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 2px;
     }
 
     .weekday-header {
@@ -228,33 +254,39 @@
       padding: 4px 0;
     }
 
+    .month-row {
+      display: grid;
+      grid-template-columns: 44px repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .row-week-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      user-select: none;
+    }
+
     .day-card {
       position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
+      border-radius: 12px;
+      padding: 8px;
+      min-height: 118px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 6px;
       cursor: pointer;
       box-shadow: var(--shadow);
       transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
-    }
-
-    /* Vue Semaine : cases nettement plus spacieuses */
-    body[data-view="week"] .day-card {
-      min-height: 280px;
-      padding: 14px;
-      gap: 12px;
-    }
-
-    /* Vue Mois : cases compactes */
-    body[data-view="month"] .day-card {
-      min-height: 118px;
-      padding: 8px;
-      gap: 6px;
-      border-radius: 12px;
     }
 
     .day-card:hover {
@@ -262,7 +294,6 @@
       border-color: var(--border-strong);
     }
 
-    /* Même code couleur marqué pour vacances scolaires (Zone B) et jours fériés */
     .day-card.is-special {
       background: var(--special-bg);
       border-color: var(--special-border);
@@ -287,38 +318,19 @@
     }
 
     .day-date {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--text);
     }
 
-    body[data-view="week"] .day-date {
-      font-size: 0.92rem;
-    }
-
     .day-sub {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--text-soft);
     }
 
-    .day-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .week-badge {
-      font-size: 0.66rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--text-muted);
-    }
-
     .edit-btn {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface-elevated);
@@ -327,6 +339,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      flex-shrink: 0;
       transition: all 0.15s ease;
     }
 
@@ -336,8 +349,8 @@
     }
 
     .edit-btn svg {
-      width: 13px;
-      height: 13px;
+      width: 12px;
+      height: 12px;
     }
 
     .loc-pill {
@@ -345,17 +358,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 6px 9px;
-      border-radius: 10px;
-      font-size: 0.78rem;
+      padding: 5px 8px;
+      border-radius: 9px;
+      font-size: 0.76rem;
       font-weight: 700;
       border: 1px solid var(--border);
-    }
-
-    body[data-view="week"] .loc-pill {
-      padding: 9px 11px;
-      font-size: 0.9rem;
-      border-radius: 12px;
     }
 
     .loc-pill.lamb {
@@ -371,7 +378,7 @@
     }
 
     .arrival-tag {
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 600;
       opacity: 0.85;
     }
@@ -379,15 +386,10 @@
     .notes-preview {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       margin-top: 2px;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--text-muted);
-    }
-
-    body[data-view="week"] .notes-preview {
-      gap: 7px;
-      font-size: 0.82rem;
     }
 
     .note-line {
@@ -396,44 +398,69 @@
       text-overflow: ellipsis;
     }
 
-    body[data-view="week"] .note-line {
-      white-space: normal;
-      overflow: visible;
-      text-overflow: unset;
-      line-height: 1.35;
-    }
-
     .note-line strong {
       color: var(--text);
       font-weight: 600;
     }
 
-    /* Tablette & Mobile */
-    @media (max-width: 1020px) {
-      .grid-week {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      body[data-view="week"] .day-card {
-        min-height: 200px;
-      }
-      body[data-view="month"] .weekday-headers,
-      body[data-view="month"] .grid-month {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+    /* =====================================================================
+       VUE "EN LIGNE" SCROLLABLE SUR MOBILE
+       ===================================================================== */
+    .stream-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    @media (max-width: 560px) {
+    .stream-week-divider {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      padding: 4px 2px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stream-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .stream-card.is-special {
+      background: var(--special-bg);
+      border-color: var(--special-border);
+    }
+
+    .stream-card .note-line {
+      white-space: normal;
+    }
+
+    @media (max-width: 768px) {
       body {
         padding: 10px;
       }
-      .grid-week,
-      body[data-view="month"] .weekday-headers,
-      body[data-view="month"] .grid-month {
+      .weekday-headers,
+      .month-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .row-week-header {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .weekday-headers,
+      .month-row {
         grid-template-columns: 1fr;
       }
-      .day-card,
-      body[data-view="week"] .day-card,
-      body[data-view="month"] .day-card {
+      .day-card {
         min-height: auto;
       }
     }
@@ -488,7 +515,7 @@
       color: var(--text-muted);
     }
 
-    /* Bouton T / B discret dans un coin */
+    /* Bouton T / B discret (encore plus discret en mode clair) */
     .code-switch-btn {
       position: absolute;
       top: 16px;
@@ -505,10 +532,18 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      opacity: 0.7;
       transition: all 0.15s ease;
     }
 
+    body[data-theme="light"] .code-switch-btn {
+      border-color: rgba(135, 125, 117, 0.25);
+      color: rgba(135, 125, 117, 0.65);
+      opacity: 0.55;
+    }
+
     .code-switch-btn:hover {
+      opacity: 1;
       color: var(--text-muted);
       border-color: var(--border-strong);
     }
@@ -600,18 +635,20 @@
     }
   </style>
 </head>
-<body data-theme="dark" data-view="week">
+<body data-theme="dark" data-mobile-mode="month">
   <div class="container">
     <header class="topbar">
       <div class="brand">
-        <h1>Côme — Planning</h1>
-        <p>Clic sur le jour : change le lieu · Crayon : notes &amp; T/B</p>
+        <h1>planning</h1>
+        <a class="sheet-link" href="https://docs.google.com/spreadsheets/d/12MiLXD76br9BpNlBPn38IEqD4tF_nEAa0Im5gru3D5o/edit" target="_blank" rel="noopener noreferrer">
+          Source (Family Orga) ↗
+        </a>
       </div>
 
       <div class="controls">
-        <div class="seg-group" role="group" aria-label="Vue">
-          <button type="button" class="seg-btn active" data-view-val="week">Semaine</button>
-          <button type="button" class="seg-btn" data-view-val="month">Mois</button>
+        <div class="seg-group mobile-view-group" role="group" aria-label="Affichage mobile">
+          <button type="button" class="seg-btn active" data-mobile-val="month">Mois</button>
+          <button type="button" class="seg-btn" data-mobile-val="stream">En ligne</button>
         </div>
 
         <div class="seg-group" role="group" aria-label="Thème">
@@ -683,11 +720,11 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycby-KZFq2MFJkIP7v4WVLJvx6Wfx5z0We-qqZ3K3SFcZwL4tQY_dePlwEYXDlg6GoecH/exec';
-    const STORAGE_KEY = 'come_planning_prefs_v1';
+    const STORAGE_KEY = 'come_planning_prefs_v2';
 
     const state = {
       theme: 'dark',
-      view: 'week',
+      mobileMode: 'month',
       isLoading: true,
       days: [],
       byDateKey: new Map(),
@@ -747,6 +784,14 @@
       return toIsoDate(dt);
     }
 
+    function getIsoWeekNumber(dateKey) {
+      const dt = parseIsoDate(dateKey);
+      const dayNum = dt.getUTCDay() || 7;
+      dt.setUTCDate(dt.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
+      return String(Math.ceil((((dt - yearStart) / 86400000) + 1) / 7));
+    }
+
     function initDefaultAnchor() {
       const now = new Date();
       const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -784,7 +829,16 @@
       return state.byDateKey.get(prevKey) || null;
     }
 
-    function renderDayCard(item, isPlaceholder = false) {
+    function buildNotesHtml(item) {
+      const lines = [];
+      if (item.notes.paola) lines.push(`<div class="note-line"><strong>Paola :</strong> ${escapeHtml(item.notes.paola)}</div>`);
+      if (item.notes.thomas) lines.push(`<div class="note-line"><strong>Thomas :</strong> ${escapeHtml(item.notes.thomas)}</div>`);
+      if (item.notes.noe) lines.push(`<div class="note-line"><strong>Noé :</strong> ${escapeHtml(item.notes.noe)}</div>`);
+      if (item.notes.come) lines.push(`<div class="note-line"><strong>Côme :</strong> ${escapeHtml(item.notes.come)}</div>`);
+      return lines.length ? `<div class="notes-preview">${lines.join('')}</div>` : '';
+    }
+
+    function renderMonthCard(item, isPlaceholder = false) {
       if (isPlaceholder || !item) {
         return `<div class="day-card is-empty"></div>`;
       }
@@ -798,12 +852,6 @@
       const classes = ['day-card'];
       if (item.isVacances || item.isFerie) classes.push('is-special');
 
-      const noteLines = [];
-      if (item.notes.paola) noteLines.push(`<div class="note-line"><strong>Paola :</strong> ${escapeHtml(item.notes.paola)}</div>`);
-      if (item.notes.thomas) noteLines.push(`<div class="note-line"><strong>Thomas :</strong> ${escapeHtml(item.notes.thomas)}</div>`);
-      if (item.notes.noe) noteLines.push(`<div class="note-line"><strong>Noé :</strong> ${escapeHtml(item.notes.noe)}</div>`);
-      if (item.notes.come) noteLines.push(`<div class="note-line"><strong>Côme :</strong> ${escapeHtml(item.notes.come)}</div>`);
-
       return `
         <article class="${classes.join(' ')}" data-row="${item.rowIndex}" onclick="handleCardClick(${item.rowIndex}, event)">
           <div class="day-top">
@@ -811,14 +859,11 @@
               <div class="day-date">${escapeHtml(item.dateLabel || item.dateKey)}</div>
               <div class="day-sub">${escapeHtml(item.dayLabel)}</div>
             </div>
-            <div class="day-actions">
-              ${item.weekNum ? `<span class="week-badge">S${escapeHtml(item.weekNum)}</span>` : ''}
-              <button type="button" class="edit-btn" title="Modifier les notes" onclick="openModal(${item.rowIndex}, event)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
-                </svg>
-              </button>
-            </div>
+            <button type="button" class="edit-btn" title="Modifier les notes" onclick="openModal(${item.rowIndex}, event)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+              </svg>
+            </button>
           </div>
 
           <div class="loc-pill ${locClass}">
@@ -826,20 +871,57 @@
             ${arrivedYesterday ? `<span class="arrival-tag">Arrivé hier</span>` : ''}
           </div>
 
-          ${noteLines.length ? `<div class="notes-preview">${noteLines.join('')}</div>` : ''}
+          ${buildNotesHtml(item)}
         </article>
       `;
     }
 
+    function renderStreamCard(item) {
+      const isTourc = item.location === 'Tourc.';
+      const locClass = isTourc ? 'tourc' : 'lamb';
+      const locLabel = formatLocationLabel(item.location);
+      const prev = getPreviousDayItem(item.dateKey);
+      const arrivedYesterday = prev && prev.location && item.location && prev.location !== item.location;
+
+      const classes = ['stream-card'];
+      if (item.isVacances || item.isFerie) classes.push('is-special');
+
+      return `
+        <article class="${classes.join(' ')}" data-row="${item.rowIndex}" onclick="handleCardClick(${item.rowIndex}, event)">
+          <div class="day-top">
+            <div>
+              <div class="day-date">${escapeHtml(item.dayLabel)} ${escapeHtml(item.dateLabel || item.dateKey)}</div>
+            </div>
+            <button type="button" class="edit-btn" title="Modifier les notes" onclick="openModal(${item.rowIndex}, event)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="loc-pill ${locClass}">
+            <span>${escapeHtml(locLabel)}</span>
+            ${arrivedYesterday ? `<span class="arrival-tag">Arrivé hier</span>` : ''}
+          </div>
+
+          ${buildNotesHtml(item)}
+        </article>
+      `;
+    }
+
+    function isMobileViewport() {
+      return window.matchMedia('(max-width: 768px)').matches;
+    }
+
     function render() {
       document.body.setAttribute('data-theme', state.theme);
-      document.body.setAttribute('data-view', state.view);
+      document.body.setAttribute('data-mobile-mode', state.mobileMode);
 
       document.querySelectorAll('[data-theme-val]').forEach(b => {
         b.classList.toggle('active', b.dataset.themeVal === state.theme);
       });
-      document.querySelectorAll('[data-view-val]').forEach(b => {
-        b.classList.toggle('active', b.dataset.viewVal === state.view);
+      document.querySelectorAll('[data-mobile-val]').forEach(b => {
+        b.classList.toggle('active', b.dataset.mobileVal === state.mobileMode);
       });
 
       const headersEl = document.getElementById('weekdayHeaders');
@@ -862,71 +944,82 @@
         return;
       }
 
-      if (state.view === 'week') {
+      // Mode "en ligne" scrollable uniquement sur mobile quand sélectionné
+      if (isMobileViewport() && state.mobileMode === 'stream') {
         headersEl.innerHTML = '';
-        const mondayKey = getMondayOfWeek(state.anchorDateKey);
-        const weekKeys = Array.from({ length: 7 }, (_, i) => addDays(mondayKey, i));
-        const firstItem = state.byDateKey.get(weekKeys[0]);
-        const weekNumLabel = firstItem && firstItem.weekNum ? ` · Semaine ${firstItem.weekNum}` : '';
-        titleEl.textContent = `${weekKeys[0]} → ${weekKeys[6]}${weekNumLabel}`;
+        titleEl.textContent = 'Chronologie (scroll)';
+        container.className = 'stream-list';
 
-        container.className = 'grid-week';
-        container.innerHTML = weekKeys.map(k => renderDayCard(state.byDateKey.get(k) || {
-          rowIndex: 0,
-          dateKey: k,
-          dateLabel: k,
-          dayLabel: '',
-          location: '',
-          weekNum: '',
-          notes: {},
-          code: 'T',
-          isVacances: false,
-          isFerie: false
-        }, !state.byDateKey.has(k))).join('');
-      } else {
-        const dt = parseIsoDate(state.anchorDateKey);
-        const year = dt.getUTCFullYear();
-        const month = dt.getUTCMonth();
-        const monthName = new Date(Date.UTC(year, month, 1)).toLocaleDateString('fr-FR', {
-          month: 'long',
-          year: 'numeric',
-          timeZone: 'UTC'
+        const startIdx = Math.max(0, state.days.findIndex(d => d.dateKey >= state.anchorDateKey));
+        const slice = state.days.slice(startIdx, startIdx + 60);
+        let lastWeek = '';
+        const parts = [];
+
+        slice.forEach(item => {
+          const wk = item.weekNum || getIsoWeekNumber(item.dateKey);
+          if (wk && wk !== lastWeek) {
+            lastWeek = wk;
+            parts.push(`<div class="stream-week-divider">Semaine ${escapeHtml(wk)}</div>`);
+          }
+          parts.push(renderStreamCard(item));
         });
-        titleEl.textContent = monthName.charAt(0).toUpperCase() + monthName.slice(1);
 
-        const weekdays = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
-        headersEl.innerHTML = weekdays.map(w => `<div class="weekday-header">${w}</div>`).join('');
-
-        const firstOfMonth = new Date(Date.UTC(year, month, 1));
-        const lastOfMonth = new Date(Date.UTC(year, month + 1, 0));
-        const startDay = firstOfMonth.getUTCDay();
-        const leadingBlanks = startDay === 0 ? 6 : startDay - 1;
-
-        const cells = [];
-        for (let i = 0; i < leadingBlanks; i++) {
-          cells.push(renderDayCard(null, true));
-        }
-
-        for (let day = 1; day <= lastOfMonth.getUTCDate(); day++) {
-          const k = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-          const item = state.byDateKey.get(k);
-          cells.push(renderDayCard(item || {
-            rowIndex: 0,
-            dateKey: k,
-            dateLabel: String(day),
-            dayLabel: '',
-            location: '',
-            weekNum: '',
-            notes: {},
-            code: 'T',
-            isVacances: false,
-            isFerie: false
-          }, !item));
-        }
-
-        container.className = 'grid-month';
-        container.innerHTML = cells.join('');
+        container.innerHTML = parts.join('') || '<div class="state-box">Aucune donnée.</div>';
+        return;
       }
+
+      // Vue mensuelle avec en-tête de numéro de semaine par ligne sur desktop
+      const dt = parseIsoDate(state.anchorDateKey);
+      const year = dt.getUTCFullYear();
+      const month = dt.getUTCMonth();
+      const monthName = new Date(Date.UTC(year, month, 1)).toLocaleDateString('fr-FR', {
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC'
+      });
+      titleEl.textContent = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+
+      const weekdays = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+      headersEl.innerHTML = `
+        <div class="weekday-header">Sem.</div>
+        ${weekdays.map(w => `<div class="weekday-header">${w}</div>`).join('')}
+      `;
+
+      const firstOfMonth = new Date(Date.UTC(year, month, 1));
+      const lastOfMonth = new Date(Date.UTC(year, month + 1, 0));
+      const firstMondayKey = getMondayOfWeek(toIsoDate(firstOfMonth));
+      const lastSundayKey = addDays(getMondayOfWeek(toIsoDate(lastOfMonth)), 6);
+
+      const rowsHtml = [];
+      let cursor = firstMondayKey;
+
+      while (cursor <= lastSundayKey) {
+        const weekKeys = Array.from({ length: 7 }, (_, i) => addDays(cursor, i));
+        const weekItem = weekKeys.map(k => state.byDateKey.get(k)).find(Boolean);
+        const weekNum = (weekItem && weekItem.weekNum) || getIsoWeekNumber(cursor);
+
+        const dayCards = weekKeys.map(k => {
+          const dObj = parseIsoDate(k);
+          const inMonth = dObj.getUTCFullYear() === year && dObj.getUTCMonth() === month;
+          const item = state.byDateKey.get(k);
+          if (!inMonth || !item) {
+            return renderMonthCard(null, true);
+          }
+          return renderMonthCard(item, false);
+        });
+
+        rowsHtml.push(`
+          <div class="month-row">
+            <div class="row-week-header">S${escapeHtml(weekNum)}</div>
+            ${dayCards.join('')}
+          </div>
+        `);
+
+        cursor = addDays(cursor, 7);
+      }
+
+      container.className = 'month-board';
+      container.innerHTML = rowsHtml.join('');
     }
 
     function handleCardClick(rowIndex, event) {
@@ -1033,9 +1126,9 @@
       });
     });
 
-    document.querySelectorAll('[data-view-val]').forEach(btn => {
+    document.querySelectorAll('[data-mobile-val]').forEach(btn => {
       btn.addEventListener('click', () => {
-        state.view = btn.dataset.viewVal;
+        state.mobileMode = btn.dataset.mobileVal;
         savePrefs();
         render();
       });
@@ -1048,8 +1141,8 @@
 
     document.getElementById('prevBtn').addEventListener('click', () => {
       if (!state.anchorDateKey) return;
-      if (state.view === 'week') {
-        state.anchorDateKey = addDays(state.anchorDateKey, -7);
+      if (isMobileViewport() && state.mobileMode === 'stream') {
+        state.anchorDateKey = addDays(state.anchorDateKey, -14);
       } else {
         const dt = parseIsoDate(state.anchorDateKey);
         state.anchorDateKey = toIsoDate(new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() - 1, 1)));
@@ -1059,8 +1152,8 @@
 
     document.getElementById('nextBtn').addEventListener('click', () => {
       if (!state.anchorDateKey) return;
-      if (state.view === 'week') {
-        state.anchorDateKey = addDays(state.anchorDateKey, 7);
+      if (isMobileViewport() && state.mobileMode === 'stream') {
+        state.anchorDateKey = addDays(state.anchorDateKey, 14);
       } else {
         const dt = parseIsoDate(state.anchorDateKey);
         state.anchorDateKey = toIsoDate(new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + 1, 1)));
@@ -1068,9 +1161,13 @@
       render();
     });
 
+    window.addEventListener('resize', () => {
+      render();
+    });
+
     function savePrefs() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ theme: state.theme, view: state.view }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ theme: state.theme, mobileMode: state.mobileMode }));
       } catch (e) {}
     }
 
@@ -1085,7 +1182,7 @@
     try {
       const prefs = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
       if (prefs.theme === 'light' || prefs.theme === 'dark') state.theme = prefs.theme;
-      if (prefs.view === 'week' || prefs.view === 'month') state.view = prefs.view;
+      if (prefs.mobileMode === 'month' || prefs.mobileMode === 'stream') state.mobileMode = prefs.mobileMode;
     } catch (e) {}
 
     render();
