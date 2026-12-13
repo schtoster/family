@@ -6,7 +6,7 @@
   <title>Planning</title>
   <style>
     /* =====================================================================
-       THÈMES : NUIT VIOLETTE (DARK) & BENTO SOBRE (LIGHT)
+       THÈMES : NUIT VIOLETTE (DARK) & ARDOISE ÉPURÉE (LIGHT)
        ===================================================================== */
     :root {
       color-scheme: dark;
@@ -15,15 +15,15 @@
         radial-gradient(ellipse 72% 40% at 50% -6%, rgba(124, 58, 237, 0.24), transparent 70%),
         radial-gradient(circle at 15% 25%, rgba(79, 70, 229, 0.12), transparent 45%),
         radial-gradient(circle at 85% 75%, rgba(168, 85, 247, 0.10), transparent 45%);
-      --surface: rgba(18, 21, 40, 0.88);
-      --surface-elevated: rgba(25, 29, 54, 0.96);
+      --surface: rgba(18, 21, 40, 0.94);
+      --surface-elevated: rgba(26, 30, 56, 0.98);
       --border: rgba(148, 163, 255, 0.18);
-      --border-strong: rgba(167, 139, 250, 0.5);
+      --border-strong: rgba(167, 139, 250, 0.55);
       --text: #f3f4fa;
       --text-muted: #9da3c4;
       --text-soft: #6b7296;
       --accent: #9b6bff;
-      --accent-soft: rgba(155, 107, 255, 0.2);
+      --accent-soft: rgba(155, 107, 255, 0.22);
       --lamb-bg: rgba(56, 189, 248, 0.14);
       --lamb-border: rgba(56, 189, 248, 0.42);
       --lamb-text: #7dd3fc;
@@ -38,27 +38,27 @@
 
     body[data-theme="light"] {
       color-scheme: light;
-      --bg: #f4f1ea;
-      --bg-glow: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.7), transparent 65%);
-      --surface: #fcfbf8;
-      --surface-elevated: #ffffff;
-      --border: #d8d1c5;
-      --border-strong: #2b2623;
-      --text: #231f1d;
-      --text-muted: #5c544e;
-      --text-soft: #877d75;
-      --accent: #3f51b5;
-      --accent-soft: rgba(63, 81, 181, 0.11);
-      --lamb-bg: #e3f2fd;
-      --lamb-border: #90caf9;
-      --lamb-text: #1565c0;
-      --tourc-bg: #fff3e0;
-      --tourc-border: #ffcc80;
-      --tourc-text: #bf360c;
-      --special-bg: #e6e1d6;
-      --special-border: #b8afa0;
-      --shadow: 0 4px 16px rgba(35, 31, 29, 0.06);
-      --backdrop: rgba(35, 31, 29, 0.42);
+      --bg: #f1f5f9;
+      --bg-glow: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.9), transparent 70%);
+      --surface: rgba(255, 255, 255, 0.96);
+      --surface-elevated: #f8fafc;
+      --border: #cbd5e1;
+      --border-strong: #4f46e5;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.12);
+      --lamb-bg: #e0f2fe;
+      --lamb-border: #7dd3fc;
+      --lamb-text: #0369a1;
+      --tourc-bg: #ffedd5;
+      --tourc-border: #fdba74;
+      --tourc-text: #c2410c;
+      --special-bg: #f3e8ff;
+      --special-border: #c084fc;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --backdrop: rgba(15, 23, 42, 0.45);
     }
 
     * {
@@ -84,13 +84,18 @@
     }
 
     /* =====================================================================
-       EN-TÊTE & CONTRÔLES
+       EN-TÊTE STICKY & CONTRÔLES
        ===================================================================== */
     .topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 60;
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 12px 16px;
+      padding: 11px 15px;
       box-shadow: var(--shadow);
       display: flex;
       flex-wrap: wrap;
@@ -112,42 +117,17 @@
       letter-spacing: -0.02em;
     }
 
-    .source-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-decoration: none;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      transition: all 0.15s ease;
-    }
-
-    .source-pill:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
-
-    .source-icon {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-
     .controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
+      margin-left: auto;
     }
 
-    /* Sélecteur Mois / Jour visible uniquement sur mobile */
+    /* Sélecteur Jour / Mois masqué sur desktop, visible uniquement sur mobile */
     .mobile-view-group {
-      display: none;
+      display: none !important;
     }
 
     .bulk-label {
@@ -156,20 +136,22 @@
 
     @media (max-width: 768px) {
       .mobile-view-group {
-        display: inline-flex;
+        display: inline-flex !important;
       }
       .bulk-label {
         display: none;
       }
       .topbar {
-        padding: 10px 12px;
-        gap: 8px;
+        top: 6px;
+        padding: 9px 11px;
+        gap: 7px;
       }
       .seg-btn,
       .nav-btn,
-      .tool-btn {
-        padding: 5px 9px;
-        font-size: 0.76rem;
+      .tool-btn,
+      .source-btn {
+        padding: 5px 8px;
+        font-size: 0.75rem;
       }
     }
 
@@ -184,11 +166,12 @@
 
     .seg-btn,
     .nav-btn,
-    .tool-btn {
+    .tool-btn,
+    .source-btn {
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-muted);
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 8px;
       font-size: 0.8rem;
       font-weight: 600;
@@ -198,23 +181,33 @@
       justify-content: center;
       gap: 5px;
       line-height: 1.2;
+      text-decoration: none;
       transition: all 0.15s ease;
     }
 
     .nav-btn,
-    .tool-btn {
+    .tool-btn,
+    .source-btn {
       background: var(--surface-elevated);
       border-color: var(--border);
       color: var(--text);
     }
 
+    .icon-only-btn {
+      min-width: 32px;
+      min-height: 30px;
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+
     .tool-btn:disabled {
-      opacity: 0.38;
+      opacity: 0.36;
       cursor: not-allowed;
     }
 
     .seg-btn:hover,
     .nav-btn:hover,
+    .source-btn:hover,
     .tool-btn:not(:disabled):hover {
       color: var(--text);
       border-color: var(--border-strong);
@@ -350,7 +343,7 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
     }
 
     .day-date {
@@ -392,8 +385,7 @@
     .loc-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+      justify-content: center;
       padding: 5px 8px;
       border-radius: 9px;
       font-size: 0.76rem;
@@ -411,12 +403,6 @@
       background: var(--tourc-bg);
       border-color: var(--tourc-border);
       color: var(--tourc-text);
-    }
-
-    .arrival-tag {
-      font-size: 0.64rem;
-      font-weight: 600;
-      opacity: 0.85;
     }
 
     .notes-preview {
@@ -495,7 +481,9 @@
       line-height: 1.35;
     }
 
-    /* Affichage mobile propre en mode Mois : pas d'en-tête Sem./Lun... décalé */
+    /* =====================================================================
+       MOBILE MODE MOIS : 2 CARTES PAR LIGNE, COMPACTES
+       ===================================================================== */
     @media (max-width: 768px) {
       body {
         padding: 10px;
@@ -503,8 +491,12 @@
       body[data-mobile-mode="month"] .weekday-headers {
         display: none;
       }
+      body[data-mobile-mode="month"] .month-board {
+        gap: 6px;
+      }
       body[data-mobile-mode="month"] .month-row {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
       }
       body[data-mobile-mode="month"] .row-week-header {
         display: none;
@@ -512,14 +504,27 @@
       body[data-mobile-mode="month"] .day-card.is-empty {
         display: none;
       }
-    }
-
-    @media (max-width: 480px) {
-      body[data-mobile-mode="month"] .month-row {
-        grid-template-columns: 1fr;
-      }
       body[data-mobile-mode="month"] .day-card {
-        min-height: auto;
+        min-height: 92px;
+        padding: 7px;
+        gap: 5px;
+      }
+      body[data-mobile-mode="month"] .day-date {
+        font-size: 0.72rem;
+      }
+      body[data-mobile-mode="month"] .day-sub {
+        font-size: 0.64rem;
+      }
+      body[data-mobile-mode="month"] .loc-pill {
+        padding: 4px 6px;
+        font-size: 0.71rem;
+      }
+      body[data-mobile-mode="month"] .edit-btn {
+        width: 21px;
+        height: 21px;
+      }
+      body[data-mobile-mode="month"] .notes-preview {
+        font-size: 0.66rem;
       }
     }
 
@@ -594,8 +599,8 @@
     }
 
     body[data-theme="light"] .code-switch-btn {
-      border-color: rgba(135, 125, 117, 0.25);
-      color: rgba(135, 125, 117, 0.65);
+      border-color: rgba(100, 116, 139, 0.25);
+      color: rgba(100, 116, 139, 0.65);
       opacity: 0.55;
     }
 
@@ -637,7 +642,6 @@
       border-color: var(--border-strong);
     }
 
-    /* Liste verticale compacte sur 4 lignes */
     .people-list {
       display: flex;
       flex-direction: column;
@@ -734,32 +738,26 @@
     <header class="topbar">
       <div class="brand">
         <h1>Planning</h1>
-        <a class="source-pill" href="https://docs.google.com/spreadsheets/d/12MiLXD76br9BpNlBPn38IEqD4tF_nEAa0Im5gru3D5o/edit" target="_blank" rel="noopener noreferrer" title="Ouvrir le Google Sheet Family Orga">
-          <svg class="source-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-            <line x1="8" y1="13" x2="16" y2="13"></line>
-            <line x1="8" y1="17" x2="13" y2="17"></line>
-          </svg>
-          <span>Family Orga</span>
-        </a>
       </div>
 
       <div class="controls">
-        <button type="button" class="tool-btn" id="undoBtn" disabled title="Retour arrière sur la dernière action">
-          <span>↶</span>
+        <button type="button" class="tool-btn icon-only-btn" id="undoBtn" disabled title="Annuler la dernière modification" aria-label="Annuler la dernière modification">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 14 4 9l5-5"></path>
+            <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"></path>
+          </svg>
         </button>
 
         <button type="button" class="tool-btn" id="bulkBtn" title="Modification en masse sur une période">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
           </svg>
           <span class="bulk-label">En masse</span>
         </button>
 
         <div class="seg-group mobile-view-group" role="group" aria-label="Affichage mobile">
-          <button type="button" class="seg-btn active" data-mobile-val="month">Mois</button>
           <button type="button" class="seg-btn" data-mobile-val="day">Jour</button>
+          <button type="button" class="seg-btn active" data-mobile-val="month">Mois</button>
         </div>
 
         <div class="seg-group" role="group" aria-label="Thème">
@@ -768,8 +766,27 @@
         </div>
 
         <button type="button" class="nav-btn" id="todayBtn">Aujourd'hui</button>
-        <button type="button" class="nav-btn" id="prevBtn">←</button>
-        <button type="button" class="nav-btn" id="nextBtn">→</button>
+
+        <button type="button" class="nav-btn icon-only-btn" id="prevBtn" title="Précédent" aria-label="Précédent">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <button type="button" class="nav-btn icon-only-btn" id="nextBtn" title="Suivant" aria-label="Suivant">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <a class="source-btn icon-only-btn" href="https://docs.google.com/spreadsheets/d/1V5Atp-HZIvmCNPIjqYZioYI8jJI_jWHPtqBB63Ejf_0/edit?gid=491741932#gid=491741932" target="_blank" rel="noopener noreferrer" title="Ouvrir le fichier source Google Sheets" aria-label="Ouvrir le fichier source Google Sheets">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="8" y1="13" x2="16" y2="13"></line>
+            <line x1="8" y1="17" x2="13" y2="17"></line>
+          </svg>
+        </a>
       </div>
     </header>
 
@@ -874,7 +891,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycby-KZFq2MFJkIP7v4WVLJvx6Wfx5z0We-qqZ3K3SFcZwL4tQY_dePlwEYXDlg6GoecH/exec';
-    const STORAGE_KEY = 'come_planning_prefs_v4';
+    const STORAGE_KEY = 'come_planning_prefs_v5';
 
     const state = {
       theme: 'dark',
@@ -979,7 +996,7 @@
 
     function loadData() {
       state.isLoading = true;
-      render();
+      render({ resetScroll: true });
       apiGet({ action: 'data' })
         .then(data => {
           state.days = data.days || [];
@@ -989,7 +1006,7 @@
           });
           if (!state.anchorDateKey) initDefaultAnchor();
           state.isLoading = false;
-          render();
+          render({ resetScroll: true });
         })
         .catch(err => {
           state.isLoading = false;
@@ -997,11 +1014,6 @@
           document.getElementById('calendarContainer').innerHTML =
             `<div class="state-box">Erreur de chargement : ${escapeHtml(err.message || err)}</div>`;
         });
-    }
-
-    function getPreviousDayItem(dateKey) {
-      const prevKey = addDays(dateKey, -1);
-      return state.byDateKey.get(prevKey) || null;
     }
 
     function buildNotesHtml(item) {
@@ -1021,8 +1033,6 @@
       const isTourc = item.location === 'Tourc.';
       const locClass = isTourc ? 'tourc' : 'lamb';
       const locLabel = formatLocationLabel(item.location);
-      const prev = getPreviousDayItem(item.dateKey);
-      const arrivedYesterday = prev && prev.location && item.location && prev.location !== item.location;
 
       const classes = ['day-card'];
       if (item.isVacances || item.isFerie) classes.push('is-special');
@@ -1043,7 +1053,6 @@
 
           <div class="loc-pill ${locClass}">
             <span>${escapeHtml(locLabel)}</span>
-            ${arrivedYesterday ? `<span class="arrival-tag">Arrivé hier</span>` : ''}
           </div>
 
           ${buildNotesHtml(item)}
@@ -1055,8 +1064,6 @@
       const isTourc = item.location === 'Tourc.';
       const locClass = isTourc ? 'tourc' : 'lamb';
       const locLabel = formatLocationLabel(item.location);
-      const prev = getPreviousDayItem(item.dateKey);
-      const arrivedYesterday = prev && prev.location && item.location && prev.location !== item.location;
 
       const classes = ['vertical-card'];
       if (item.isVacances || item.isFerie) classes.push('is-special');
@@ -1077,7 +1084,6 @@
 
           <div class="loc-pill ${locClass}">
             <span>${escapeHtml(locLabel)}</span>
-            ${arrivedYesterday ? `<span class="arrival-tag">Arrivé hier</span>` : ''}
           </div>
 
           ${buildNotesHtml(item)}
@@ -1089,7 +1095,9 @@
       return window.matchMedia('(max-width: 768px)').matches;
     }
 
-    function render() {
+    function render(options = {}) {
+      const { resetScroll = false } = options;
+
       document.body.setAttribute('data-theme', state.theme);
       document.body.setAttribute('data-mobile-mode', state.mobileMode);
 
@@ -1130,16 +1138,19 @@
       });
       const formattedMonthTitle = monthName.charAt(0).toUpperCase() + monthName.slice(1);
 
-      // Mode "Jour" horizontal scrollable uniquement sur mobile quand sélectionné
+      // Mode "Jour" horizontal scrollable sur mobile : conserve le scrollLeft lors d'une modif
       if (isMobileViewport() && state.mobileMode === 'day') {
+        const previousScrollLeft = container.classList.contains('stream-scroller') ? container.scrollLeft : 0;
+
         headersEl.innerHTML = '';
         titleEl.textContent = formattedMonthTitle;
         container.className = 'stream-scroller';
 
         const startIdx = Math.max(0, state.days.findIndex(d => d.dateKey >= state.anchorDateKey));
-        const slice = state.days.slice(startIdx, startIdx + 60);
+        const slice = state.days.slice(startIdx, startIdx + 90);
         container.innerHTML = slice.map(renderVerticalDayCard).join('') || '<div class="state-box">Aucune donnée.</div>';
-        container.scrollLeft = 0;
+
+        container.scrollLeft = resetScroll ? 0 : previousScrollLeft;
         return;
       }
 
@@ -1205,7 +1216,7 @@
 
       const nextLoc = item.location === 'Tourc.' ? 'Lamb.' : 'Tourc.';
       item.location = nextLoc;
-      render();
+      render({ resetScroll: false });
 
       apiGet({
         action: 'location',
@@ -1294,7 +1305,7 @@
       item.notes = updatedNotes;
       item.code = state.editingCode;
       closeModal();
-      render();
+      render({ resetScroll: false });
 
       apiGet({
         action: 'notes',
@@ -1316,7 +1327,6 @@
       document.getElementById('bulkStartDate').value = base;
       document.getElementById('bulkEndDate').value = addDays(base, 3);
       document.getElementById('bulkNoteText').value = '';
-      // Aucune case cochée par défaut
       document.querySelectorAll('#bulkModal .people-list input[type="checkbox"]').forEach(cb => {
         cb.checked = false;
       });
@@ -1369,7 +1379,7 @@
       });
 
       closeBulkModal();
-      render();
+      render({ resetScroll: false });
 
       Promise.all(targets.map(d => apiGet({
         action: 'notes',
@@ -1407,7 +1417,7 @@
         toSync.push({ item, locChanged, codeChanged, notesChanged });
       });
 
-      render();
+      render({ resetScroll: false });
 
       const requests = [];
       toSync.forEach(({ item, locChanged, codeChanged, notesChanged }) => {
@@ -1438,7 +1448,7 @@
       btn.addEventListener('click', () => {
         state.theme = btn.dataset.themeVal;
         savePrefs();
-        render();
+        render({ resetScroll: false });
       });
     });
 
@@ -1446,13 +1456,13 @@
       btn.addEventListener('click', () => {
         state.mobileMode = btn.dataset.mobileVal;
         savePrefs();
-        render();
+        render({ resetScroll: true });
       });
     });
 
     document.getElementById('todayBtn').addEventListener('click', () => {
       initDefaultAnchor();
-      render();
+      render({ resetScroll: true });
     });
 
     document.getElementById('prevBtn').addEventListener('click', () => {
@@ -1463,7 +1473,7 @@
         const dt = parseIsoDate(state.anchorDateKey);
         state.anchorDateKey = toIsoDate(new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() - 1, 1)));
       }
-      render();
+      render({ resetScroll: true });
     });
 
     document.getElementById('nextBtn').addEventListener('click', () => {
@@ -1474,11 +1484,11 @@
         const dt = parseIsoDate(state.anchorDateKey);
         state.anchorDateKey = toIsoDate(new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + 1, 1)));
       }
-      render();
+      render({ resetScroll: true });
     });
 
     window.addEventListener('resize', () => {
-      render();
+      render({ resetScroll: false });
     });
 
     function savePrefs() {
@@ -1502,7 +1512,7 @@
     } catch (e) {}
 
     updateUndoButton();
-    render();
+    render({ resetScroll: true });
     loadData();
   </script>
 </body>
