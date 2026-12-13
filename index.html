@@ -127,7 +127,7 @@
       margin-left: auto;
     }
 
-    /* Sélecteur Jour / Mois / Semaine visible uniquement sur mobile */
+    /* Sélecteur Jour / Semaine / Mois visible uniquement sur mobile */
     .mobile-view-group {
       display: none !important;
     }
@@ -808,13 +808,29 @@
 
         <div class="seg-group mobile-view-group" role="group" aria-label="Affichage mobile">
           <button type="button" class="seg-btn" data-mobile-val="day">Jour</button>
-          <button type="button" class="seg-btn active" data-mobile-val="month">Mois</button>
           <button type="button" class="seg-btn" data-mobile-val="week">Semaine</button>
+          <button type="button" class="seg-btn active" data-mobile-val="month">Mois</button>
         </div>
 
         <div class="seg-group" role="group" aria-label="Thème">
-          <button type="button" class="seg-btn active" data-theme-val="dark">Sombre</button>
-          <button type="button" class="seg-btn" data-theme-val="light">Clair</button>
+          <button type="button" class="seg-btn active" data-theme-val="dark" title="Mode sombre" aria-label="Mode sombre">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+          <button type="button" class="seg-btn" data-theme-val="light" title="Mode clair" aria-label="Mode clair">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+          </button>
         </div>
 
         <button type="button" class="nav-btn" id="todayBtn">Aujourd'hui</button>
@@ -943,7 +959,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycby-KZFq2MFJkIP7v4WVLJvx6Wfx5z0We-qqZ3K3SFcZwL4tQY_dePlwEYXDlg6GoecH/exec';
-    const STORAGE_KEY = 'come_planning_prefs_v6';
+    const STORAGE_KEY = 'come_planning_prefs_v7';
 
     const state = {
       theme: 'dark',
@@ -1303,7 +1319,6 @@
       container.innerHTML = rowsHtml.join('');
     }
 
-    // Chargement progressif de semaines supplémentaires lorsqu'on scrolle vers le bas en mode Semaine
     window.addEventListener('scroll', () => {
       if (!isMobileViewport() || state.mobileMode !== 'week' || state.isLoading) return;
       const nearBottom = (window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 360);
