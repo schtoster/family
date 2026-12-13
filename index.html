@@ -846,7 +846,10 @@
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
         </button>
-
+        
+        <button type="button" id="btn-open-comptes" onclick="window.ComptesModule.open('add')" title="Comptes"> € Comptes
+        </button>
+        
         <a class="source-btn icon-only-btn" href="https://docs.google.com/spreadsheets/d/1V5Atp-HZIvmCNPIjqYZioYI8jJI_jWHPtqBB63Ejf_0/edit?gid=491741932#gid=491741932" target="_blank" rel="noopener noreferrer" title="Ouvrir le fichier source Google Sheets" aria-label="Ouvrir le fichier source Google Sheets">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -958,7 +961,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbw6V6sGhfvLVnhwUMBiwEKSV-mLviko7Raklgu4G0JFjpJIDsOH4x5uOGZ-bbUQJZOH/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwP2fQ_c0q0pee0QizF7qmiq3lEUxLFt4ug2PMm3YB_me7H0Wch5ZeFClKN4vGelK-V/exec';
     const STORAGE_KEY = 'come_planning_prefs_v8';
 
     const state = {
@@ -1648,5 +1651,6 @@
     render({ resetScroll: true });
     loadData();
   </script>
+  <script src="comptes.js"></script>
 </body>
 </html>
