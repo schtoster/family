@@ -9,6 +9,7 @@
        THÈMES : NUIT VIOLETTE (DARK) & BENTO SOBRE (LIGHT)
        ===================================================================== */
     :root {
+      color-scheme: dark;
       --bg: #070811;
       --bg-glow:
         radial-gradient(ellipse 72% 40% at 50% -6%, rgba(124, 58, 237, 0.24), transparent 70%),
@@ -29,7 +30,6 @@
       --tourc-bg: rgba(251, 146, 60, 0.14);
       --tourc-border: rgba(251, 146, 60, 0.42);
       --tourc-text: #fdba74;
-      /* Mode sombre : rose/violet pour vacances & jours fériés */
       --special-bg: rgba(217, 70, 239, 0.16);
       --special-border: rgba(232, 121, 249, 0.48);
       --shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
@@ -37,6 +37,7 @@
     }
 
     body[data-theme="light"] {
+      color-scheme: light;
       --bg: #f4f1ea;
       --bg-glow: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.7), transparent 65%);
       --surface: #fcfbf8;
@@ -54,7 +55,6 @@
       --tourc-bg: #fff3e0;
       --tourc-border: #ffcc80;
       --tourc-text: #bf360c;
-      /* Mode clair : gris sable pour vacances & jours fériés */
       --special-bg: #e6e1d6;
       --special-border: #b8afa0;
       --shadow: 0 4px 16px rgba(35, 31, 29, 0.06);
@@ -89,31 +89,29 @@
     .topbar {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 18px;
+      border-radius: 16px;
+      padding: 12px 16px;
       box-shadow: var(--shadow);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .brand h1 {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
 
-    /* Bouton source style Schtothèque */
     .source-pill {
       display: inline-flex;
       align-items: center;
@@ -122,7 +120,7 @@
       font-weight: 600;
       color: var(--text-muted);
       text-decoration: none;
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       background: var(--surface-elevated);
       border: 1px solid var(--border);
@@ -134,20 +132,44 @@
       border-color: var(--border-strong);
     }
 
+    .source-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
     .controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
+    /* Sélecteur Mois / Jour visible uniquement sur mobile */
     .mobile-view-group {
       display: none;
+    }
+
+    .bulk-label {
+      display: inline;
     }
 
     @media (max-width: 768px) {
       .mobile-view-group {
         display: inline-flex;
+      }
+      .bulk-label {
+        display: none;
+      }
+      .topbar {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .seg-btn,
+      .nav-btn,
+      .tool-btn {
+        padding: 5px 9px;
+        font-size: 0.76rem;
       }
     }
 
@@ -155,8 +177,8 @@
       display: inline-flex;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 3px;
+      border-radius: 11px;
+      padding: 2px;
       gap: 2px;
     }
 
@@ -167,13 +189,15 @@
       border: 1px solid transparent;
       color: var(--text-muted);
       padding: 6px 11px;
-      border-radius: 9px;
+      border-radius: 8px;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 5px;
+      line-height: 1.2;
       transition: all 0.15s ease;
     }
 
@@ -208,7 +232,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .period-title {
@@ -416,7 +440,7 @@
     }
 
     /* =====================================================================
-       VUE "EN LIGNE" HORIZONTALE SCROLLABLE SUR MOBILE (CARTES VERTICALES)
+       VUE "JOUR" HORIZONTALE SCROLLABLE SUR MOBILE (CARTES VERTICALES)
        ===================================================================== */
     .stream-scroller {
       display: flex;
@@ -471,25 +495,30 @@
       line-height: 1.35;
     }
 
+    /* Affichage mobile propre en mode Mois : pas d'en-tête Sem./Lun... décalé */
     @media (max-width: 768px) {
       body {
         padding: 10px;
       }
-      .weekday-headers,
-      .month-row {
+      body[data-mobile-mode="month"] .weekday-headers {
+        display: none;
+      }
+      body[data-mobile-mode="month"] .month-row {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .row-week-header {
+      body[data-mobile-mode="month"] .row-week-header {
+        display: none;
+      }
+      body[data-mobile-mode="month"] .day-card.is-empty {
         display: none;
       }
     }
 
     @media (max-width: 480px) {
-      .weekday-headers,
-      .month-row {
+      body[data-mobile-mode="month"] .month-row {
         grid-template-columns: 1fr;
       }
-      .day-card {
+      body[data-mobile-mode="month"] .day-card {
         min-height: auto;
       }
     }
@@ -515,15 +544,15 @@
     .modal {
       position: relative;
       width: 100%;
-      max-width: 480px;
+      max-width: 460px;
       background: var(--surface-elevated);
       border: 1px solid var(--border-strong);
       border-radius: 18px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .modal-header {
@@ -544,7 +573,6 @@
       color: var(--text-muted);
     }
 
-    /* Bouton T / B discret (encore plus discret en mode clair) */
     .code-switch-btn {
       position: absolute;
       top: 16px;
@@ -591,7 +619,7 @@
 
     .field input {
       width: 100%;
-      padding: 9px 11px;
+      padding: 8px 11px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -600,22 +628,28 @@
       outline: none;
     }
 
+    .field input[type="date"]::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      opacity: 0.85;
+    }
+
     .field input:focus {
       border-color: var(--border-strong);
     }
 
-    .checks-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+    /* Liste verticale compacte sur 4 lignes */
+    .people-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .check-item {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 10px;
-      border-radius: 10px;
+      padding: 5px 9px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
       font-size: 0.82rem;
@@ -701,23 +735,31 @@
       <div class="brand">
         <h1>Planning</h1>
         <a class="source-pill" href="https://docs.google.com/spreadsheets/d/12MiLXD76br9BpNlBPn38IEqD4tF_nEAa0Im5gru3D5o/edit" target="_blank" rel="noopener noreferrer" title="Ouvrir le Google Sheet Family Orga">
+          <svg class="source-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="8" y1="13" x2="16" y2="13"></line>
+            <line x1="8" y1="17" x2="13" y2="17"></line>
+          </svg>
           <span>Family Orga</span>
-          <span>↗</span>
         </a>
       </div>
 
       <div class="controls">
         <button type="button" class="tool-btn" id="undoBtn" disabled title="Retour arrière sur la dernière action">
-          ↶ Retour
+          <span>↶</span>
         </button>
 
         <button type="button" class="tool-btn" id="bulkBtn" title="Modification en masse sur une période">
-          ✎ En masse
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+          </svg>
+          <span class="bulk-label">En masse</span>
         </button>
 
         <div class="seg-group mobile-view-group" role="group" aria-label="Affichage mobile">
           <button type="button" class="seg-btn active" data-mobile-val="month">Mois</button>
-          <button type="button" class="seg-btn" data-mobile-val="stream">En ligne</button>
+          <button type="button" class="seg-btn" data-mobile-val="day">Jour</button>
         </div>
 
         <div class="seg-group" role="group" aria-label="Thème">
@@ -802,8 +844,8 @@
 
       <div class="field">
         <label>Personnes concernées</label>
-        <div class="checks-grid">
-          <label class="check-item"><input type="checkbox" value="come" checked /> Côme</label>
+        <div class="people-list">
+          <label class="check-item"><input type="checkbox" value="come" /> Côme</label>
           <label class="check-item"><input type="checkbox" value="noe" /> Noé</label>
           <label class="check-item"><input type="checkbox" value="paola" /> Paola</label>
           <label class="check-item"><input type="checkbox" value="thomas" /> Thomas</label>
@@ -832,7 +874,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycby-KZFq2MFJkIP7v4WVLJvx6Wfx5z0We-qqZ3K3SFcZwL4tQY_dePlwEYXDlg6GoecH/exec';
-    const STORAGE_KEY = 'come_planning_prefs_v3';
+    const STORAGE_KEY = 'come_planning_prefs_v4';
 
     const state = {
       theme: 'dark',
@@ -843,7 +885,7 @@
       anchorDateKey: '',
       editingRowIndex: null,
       editingCode: 'T',
-      history: [] // Pile de snapshots pour le retour arrière
+      history: []
     };
 
     function showToast(msg) {
@@ -859,7 +901,6 @@
     }
 
     function pushHistory(snapshots) {
-      // snapshots: tableau d'objets { rowIndex, location, code, notes: { come, noe, paola, thomas } }
       state.history.push(snapshots.map(s => ({
         rowIndex: s.rowIndex,
         location: s.location,
@@ -921,13 +962,18 @@
       return String(Math.ceil((((dt - yearStart) / 86400000) + 1) / 7));
     }
 
-    function initDefaultAnchor() {
+    function getTodayIso() {
       const now = new Date();
-      const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function initDefaultAnchor() {
+      const todayIso = getTodayIso();
       if (state.byDateKey.has(todayIso)) {
         state.anchorDateKey = todayIso;
       } else if (state.days.length) {
-        state.anchorDateKey = state.days[0].dateKey;
+        const nearest = state.days.find(d => d.dateKey >= todayIso) || state.days[0];
+        state.anchorDateKey = nearest.dateKey;
       }
     }
 
@@ -958,7 +1004,6 @@
       return state.byDateKey.get(prevKey) || null;
     }
 
-    // Ordre demandé : Côme, Noé, Paola, Thomas
     function buildNotesHtml(item) {
       const lines = [];
       if (item.notes.come) lines.push(`<div class="note-line"><strong>Côme :</strong> ${escapeHtml(item.notes.come)}</div>`);
@@ -983,7 +1028,7 @@
       if (item.isVacances || item.isFerie) classes.push('is-special');
 
       return `
-        <article class="${classes.join(' ')}" data-row="${item.rowIndex}" onclick="handleCardClick(${item.rowIndex}, event)">
+        <article class="${classes.join(' ')}" data-row="${item.rowIndex}" data-date="${item.dateKey}" onclick="handleCardClick(${item.rowIndex}, event)">
           <div class="day-top">
             <div>
               <div class="day-date">${escapeHtml(item.dateLabel || item.dateKey)}</div>
@@ -1006,7 +1051,7 @@
       `;
     }
 
-    function renderVerticalStreamCard(item) {
+    function renderVerticalDayCard(item) {
       const isTourc = item.location === 'Tourc.';
       const locClass = isTourc ? 'tourc' : 'lamb';
       const locLabel = formatLocationLabel(item.location);
@@ -1017,7 +1062,7 @@
       if (item.isVacances || item.isFerie) classes.push('is-special');
 
       return `
-        <article class="${classes.join(' ')}" data-row="${item.rowIndex}" onclick="handleCardClick(${item.rowIndex}, event)">
+        <article class="${classes.join(' ')}" data-row="${item.rowIndex}" data-date="${item.dateKey}" onclick="handleCardClick(${item.rowIndex}, event)">
           <div class="day-top">
             <div>
               <div class="day-date">${escapeHtml(item.dateLabel || item.dateKey)}</div>
@@ -1075,19 +1120,6 @@
         return;
       }
 
-      // Mode "en ligne" horizontal scrollable uniquement sur mobile quand sélectionné
-      if (isMobileViewport() && state.mobileMode === 'stream') {
-        headersEl.innerHTML = '';
-        titleEl.textContent = 'Défilement horizontal';
-        container.className = 'stream-scroller';
-
-        const startIdx = Math.max(0, state.days.findIndex(d => d.dateKey >= state.anchorDateKey));
-        const slice = state.days.slice(startIdx, startIdx + 60);
-        container.innerHTML = slice.map(renderVerticalStreamCard).join('') || '<div class="state-box">Aucune donnée.</div>';
-        return;
-      }
-
-      // Vue mensuelle (desktop et mobile mode Mois)
       const dt = parseIsoDate(state.anchorDateKey);
       const year = dt.getUTCFullYear();
       const month = dt.getUTCMonth();
@@ -1096,7 +1128,23 @@
         year: 'numeric',
         timeZone: 'UTC'
       });
-      titleEl.textContent = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+      const formattedMonthTitle = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+
+      // Mode "Jour" horizontal scrollable uniquement sur mobile quand sélectionné
+      if (isMobileViewport() && state.mobileMode === 'day') {
+        headersEl.innerHTML = '';
+        titleEl.textContent = formattedMonthTitle;
+        container.className = 'stream-scroller';
+
+        const startIdx = Math.max(0, state.days.findIndex(d => d.dateKey >= state.anchorDateKey));
+        const slice = state.days.slice(startIdx, startIdx + 60);
+        container.innerHTML = slice.map(renderVerticalDayCard).join('') || '<div class="state-box">Aucune donnée.</div>';
+        container.scrollLeft = 0;
+        return;
+      }
+
+      // Vue mensuelle
+      titleEl.textContent = formattedMonthTitle;
 
       const weekdays = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
       headersEl.innerHTML = `
@@ -1264,10 +1312,14 @@
        MODIFICATION EN MASSE
        ===================================================================== */
     function openBulkModal() {
-      const base = state.anchorDateKey || toIsoDate(new Date());
+      const base = state.anchorDateKey || getTodayIso();
       document.getElementById('bulkStartDate').value = base;
       document.getElementById('bulkEndDate').value = addDays(base, 3);
       document.getElementById('bulkNoteText').value = '';
+      // Aucune case cochée par défaut
+      document.querySelectorAll('#bulkModal .people-list input[type="checkbox"]').forEach(cb => {
+        cb.checked = false;
+      });
       document.getElementById('bulkModal').classList.add('open');
     }
 
@@ -1285,7 +1337,7 @@
       const noteText = document.getElementById('bulkNoteText').value.trim();
       const startKey = document.getElementById('bulkStartDate').value;
       const endKey = document.getElementById('bulkEndDate').value;
-      const selectedPeople = Array.from(document.querySelectorAll('#bulkModal .checks-grid input:checked'))
+      const selectedPeople = Array.from(document.querySelectorAll('#bulkModal .people-list input:checked'))
         .map(el => el.value);
 
       if (!startKey || !endKey || startKey > endKey) {
@@ -1405,7 +1457,7 @@
 
     document.getElementById('prevBtn').addEventListener('click', () => {
       if (!state.anchorDateKey) return;
-      if (isMobileViewport() && state.mobileMode === 'stream') {
+      if (isMobileViewport() && state.mobileMode === 'day') {
         state.anchorDateKey = addDays(state.anchorDateKey, -7);
       } else {
         const dt = parseIsoDate(state.anchorDateKey);
@@ -1416,7 +1468,7 @@
 
     document.getElementById('nextBtn').addEventListener('click', () => {
       if (!state.anchorDateKey) return;
-      if (isMobileViewport() && state.mobileMode === 'stream') {
+      if (isMobileViewport() && state.mobileMode === 'day') {
         state.anchorDateKey = addDays(state.anchorDateKey, 7);
       } else {
         const dt = parseIsoDate(state.anchorDateKey);
@@ -1446,7 +1498,7 @@
     try {
       const prefs = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
       if (prefs.theme === 'light' || prefs.theme === 'dark') state.theme = prefs.theme;
-      if (prefs.mobileMode === 'month' || prefs.mobileMode === 'stream') state.mobileMode = prefs.mobileMode;
+      if (prefs.mobileMode === 'month' || prefs.mobileMode === 'day') state.mobileMode = prefs.mobileMode;
     } catch (e) {}
 
     updateUndoButton();
