@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Planning</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <style>
     /* =====================================================================
-       THÈMES : NUIT VIOLETTE (DARK) & ARDOISE ÉPURÉE (LIGHT)
+       THÈMES : NUIT VIOLETTE (DARK) & CLAIR TURQUOISE/ARDOISE (LIGHT)
        ===================================================================== */
     :root {
       color-scheme: dark;
@@ -24,9 +26,9 @@
       --text-soft: #6b7296;
       --accent: #9b6bff;
       --accent-soft: rgba(155, 107, 255, 0.22);
-      --lamb-bg: rgba(56, 189, 248, 0.14);
-      --lamb-border: rgba(56, 189, 248, 0.42);
-      --lamb-text: #7dd3fc;
+      --lamb-bg: rgba(45, 212, 191, 0.14);
+      --lamb-border: rgba(45, 212, 191, 0.45);
+      --lamb-text: #5eead4;
       --tourc-bg: rgba(251, 146, 60, 0.14);
       --tourc-border: rgba(251, 146, 60, 0.42);
       --tourc-text: #fdba74;
@@ -39,24 +41,24 @@
     body[data-theme="light"] {
       color-scheme: light;
       --bg: #f1f5f9;
-      --bg-glow: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.9), transparent 70%);
-      --surface: rgba(255, 255, 255, 0.96);
+      --bg-glow: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.92), transparent 70%);
+      --surface: rgba(255, 255, 255, 0.97);
       --surface-elevated: #f8fafc;
       --border: #cbd5e1;
-      --border-strong: #4f46e5;
+      --border-strong: #0d9488;
       --text: #0f172a;
       --text-muted: #475569;
       --text-soft: #64748b;
-      --accent: #4f46e5;
-      --accent-soft: rgba(79, 70, 229, 0.12);
-      --lamb-bg: #e0f2fe;
-      --lamb-border: #7dd3fc;
-      --lamb-text: #0369a1;
-      --tourc-bg: #ffedd5;
-      --tourc-border: #fdba74;
-      --tourc-text: #c2410c;
-      --special-bg: #f3e8ff;
-      --special-border: #c084fc;
+      --accent: #0d9488;
+      --accent-soft: rgba(13, 148, 136, 0.14);
+      --lamb-bg: #ccfbf1;
+      --lamb-border: #2dd4bf;
+      --lamb-text: #0f766e;
+      --tourc-bg: #fef3c7;
+      --tourc-border: #f59e0b;
+      --tourc-text: #b45309;
+      --special-bg: #ede9fe;
+      --special-border: #a78bfa;
       --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
       --backdrop: rgba(15, 23, 42, 0.45);
     }
@@ -125,21 +127,14 @@
       margin-left: auto;
     }
 
-    /* Sélecteur Jour / Mois masqué sur desktop, visible uniquement sur mobile */
+    /* Sélecteur Jour / Mois / Semaine visible uniquement sur mobile */
     .mobile-view-group {
       display: none !important;
-    }
-
-    .bulk-label {
-      display: inline;
     }
 
     @media (max-width: 768px) {
       .mobile-view-group {
         display: inline-flex !important;
-      }
-      .bulk-label {
-        display: none;
       }
       .topbar {
         top: 6px;
@@ -151,7 +146,7 @@
       .tool-btn,
       .source-btn {
         padding: 5px 8px;
-        font-size: 0.75rem;
+        font-size: 0.74rem;
       }
     }
 
@@ -426,7 +421,7 @@
     }
 
     /* =====================================================================
-       VUE "JOUR" HORIZONTALE SCROLLABLE SUR MOBILE (CARTES VERTICALES)
+       VUE "JOUR" HORIZONTALE SCROLLABLE SUR MOBILE
        ===================================================================== */
     .stream-scroller {
       display: flex;
@@ -482,20 +477,61 @@
     }
 
     /* =====================================================================
-       MOBILE MODE MOIS : 2 CARTES PAR LIGNE, COMPACTES
+       VUE "SEMAINE" CONTINUE SUR MOBILE (2 CARTES DE LARGE + BARRE SÉPARATION)
+       ===================================================================== */
+    .week-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .week-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    .week-block:last-child {
+      border-bottom: none;
+    }
+
+    .week-divider {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .week-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    /* =====================================================================
+       MOBILE MODE MOIS : 3 CARTES PAR LIGNE
        ===================================================================== */
     @media (max-width: 768px) {
       body {
         padding: 10px;
       }
-      body[data-mobile-mode="month"] .weekday-headers {
+      body[data-mobile-mode="month"] .weekday-headers,
+      body[data-mobile-mode="week"] .weekday-headers {
         display: none;
       }
       body[data-mobile-mode="month"] .month-board {
         gap: 6px;
       }
       body[data-mobile-mode="month"] .month-row {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 6px;
       }
       body[data-mobile-mode="month"] .row-week-header {
@@ -504,27 +540,33 @@
       body[data-mobile-mode="month"] .day-card.is-empty {
         display: none;
       }
-      body[data-mobile-mode="month"] .day-card {
-        min-height: 92px;
-        padding: 7px;
-        gap: 5px;
+      body[data-mobile-mode="month"] .day-card,
+      .week-cards-grid .day-card {
+        min-height: 88px;
+        padding: 6px;
+        gap: 4px;
       }
-      body[data-mobile-mode="month"] .day-date {
-        font-size: 0.72rem;
+      body[data-mobile-mode="month"] .day-date,
+      .week-cards-grid .day-date {
+        font-size: 0.69rem;
       }
-      body[data-mobile-mode="month"] .day-sub {
+      body[data-mobile-mode="month"] .day-sub,
+      .week-cards-grid .day-sub {
+        font-size: 0.62rem;
+      }
+      body[data-mobile-mode="month"] .loc-pill,
+      .week-cards-grid .loc-pill {
+        padding: 4px 5px;
+        font-size: 0.68rem;
+      }
+      body[data-mobile-mode="month"] .edit-btn,
+      .week-cards-grid .edit-btn {
+        width: 20px;
+        height: 20px;
+      }
+      body[data-mobile-mode="month"] .notes-preview,
+      .week-cards-grid .notes-preview {
         font-size: 0.64rem;
-      }
-      body[data-mobile-mode="month"] .loc-pill {
-        padding: 4px 6px;
-        font-size: 0.71rem;
-      }
-      body[data-mobile-mode="month"] .edit-btn {
-        width: 21px;
-        height: 21px;
-      }
-      body[data-mobile-mode="month"] .notes-preview {
-        font-size: 0.66rem;
       }
     }
 
@@ -614,6 +656,7 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      align-items: flex-start;
     }
 
     .field label {
@@ -622,7 +665,8 @@
       color: var(--text-muted);
     }
 
-    .field input {
+    .field input[type="text"],
+    .field input[type="date"] {
       width: 100%;
       padding: 8px 11px;
       border-radius: 10px;
@@ -642,17 +686,22 @@
       border-color: var(--border-strong);
     }
 
+    /* Liste compacte alignée à gauche, non étirée sur toute la largeur */
     .people-list {
       display: flex;
       flex-direction: column;
+      align-items: flex-start;
       gap: 4px;
+      width: fit-content;
+      min-width: 150px;
     }
 
     .check-item {
       display: flex;
       align-items: center;
+      justify-content: flex-start;
       gap: 8px;
-      padding: 5px 9px;
+      padding: 5px 10px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -660,17 +709,20 @@
       font-weight: 600;
       cursor: pointer;
       user-select: none;
+      width: 100%;
     }
 
     .check-item input {
       accent-color: var(--accent);
       cursor: pointer;
+      margin: 0;
     }
 
     .dates-row {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
+      width: 100%;
     }
 
     .modal-footer {
@@ -748,16 +800,16 @@
           </svg>
         </button>
 
-        <button type="button" class="tool-btn" id="bulkBtn" title="Modification en masse sur une période">
+        <button type="button" class="tool-btn icon-only-btn" id="bulkBtn" title="Modification en masse sur une période" aria-label="Modification en masse sur une période">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
           </svg>
-          <span class="bulk-label">En masse</span>
         </button>
 
         <div class="seg-group mobile-view-group" role="group" aria-label="Affichage mobile">
           <button type="button" class="seg-btn" data-mobile-val="day">Jour</button>
           <button type="button" class="seg-btn active" data-mobile-val="month">Mois</button>
+          <button type="button" class="seg-btn" data-mobile-val="week">Semaine</button>
         </div>
 
         <div class="seg-group" role="group" aria-label="Thème">
@@ -767,13 +819,13 @@
 
         <button type="button" class="nav-btn" id="todayBtn">Aujourd'hui</button>
 
-        <button type="button" class="nav-btn icon-only-btn" id="prevBtn" title="Précédent" aria-label="Précédent">
+        <button type="button" class="nav-btn icon-only-btn" id="prevBtn" title="Mois précédent" aria-label="Mois précédent">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
         </button>
 
-        <button type="button" class="nav-btn icon-only-btn" id="nextBtn" title="Suivant" aria-label="Suivant">
+        <button type="button" class="nav-btn icon-only-btn" id="nextBtn" title="Mois suivant" aria-label="Mois suivant">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
@@ -891,7 +943,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycby-KZFq2MFJkIP7v4WVLJvx6Wfx5z0We-qqZ3K3SFcZwL4tQY_dePlwEYXDlg6GoecH/exec';
-    const STORAGE_KEY = 'come_planning_prefs_v5';
+    const STORAGE_KEY = 'come_planning_prefs_v6';
 
     const state = {
       theme: 'dark',
@@ -900,6 +952,7 @@
       days: [],
       byDateKey: new Map(),
       anchorDateKey: '',
+      weekStreamWeeksCount: 14,
       editingRowIndex: null,
       editingCode: 'T',
       history: []
@@ -992,6 +1045,7 @@
         const nearest = state.days.find(d => d.dateKey >= todayIso) || state.days[0];
         state.anchorDateKey = nearest.dateKey;
       }
+      state.weekStreamWeeksCount = 14;
     }
 
     function loadData() {
@@ -1091,6 +1145,40 @@
       `;
     }
 
+    function renderWeekStream(startDateKey, weeksCount) {
+      let weekCursor = getMondayOfWeek(startDateKey);
+      const blocks = [];
+
+      for (let w = 0; w < weeksCount; w++) {
+        const weekKeys = Array.from({ length: 7 }, (_, i) => addDays(weekCursor, i));
+        const weekItems = weekKeys.map(k => state.byDateKey.get(k)).filter(Boolean);
+        if (!weekItems.length) {
+          weekCursor = addDays(weekCursor, 7);
+          continue;
+        }
+
+        const weekNum = (weekItems[0] && weekItems[0].weekNum) || getIsoWeekNumber(weekCursor);
+        const firstLabel = weekItems[0].dateLabel || weekItems[0].dateKey;
+        const lastLabel = weekItems[weekItems.length - 1].dateLabel || weekItems[weekItems.length - 1].dateKey;
+
+        blocks.push(`
+          <section class="week-block">
+            <div class="week-divider">
+              <span>Semaine S${escapeHtml(weekNum)}</span>
+              <span>${escapeHtml(firstLabel)} → ${escapeHtml(lastLabel)}</span>
+            </div>
+            <div class="week-cards-grid">
+              ${weekItems.map(it => renderMonthCard(it, false)).join('')}
+            </div>
+          </section>
+        `);
+
+        weekCursor = addDays(weekCursor, 7);
+      }
+
+      return blocks.join('') || '<div class="state-box">Aucune donnée.</div>';
+    }
+
     function isMobileViewport() {
       return window.matchMedia('(max-width: 768px)').matches;
     }
@@ -1138,7 +1226,7 @@
       });
       const formattedMonthTitle = monthName.charAt(0).toUpperCase() + monthName.slice(1);
 
-      // Mode "Jour" horizontal scrollable sur mobile : conserve le scrollLeft lors d'une modif
+      // Mobile : Mode "Jour" horizontal scrollable
       if (isMobileViewport() && state.mobileMode === 'day') {
         const previousScrollLeft = container.classList.contains('stream-scroller') ? container.scrollLeft : 0;
 
@@ -1154,7 +1242,22 @@
         return;
       }
 
-      // Vue mensuelle
+      // Mobile : Mode "Semaine" continu (2 cartes par ligne + barre de séparation entre semaines)
+      if (isMobileViewport() && state.mobileMode === 'week') {
+        const previousScrollY = window.scrollY;
+
+        headersEl.innerHTML = '';
+        titleEl.textContent = `${formattedMonthTitle} · Semaines`;
+        container.className = 'week-stream';
+        container.innerHTML = renderWeekStream(state.anchorDateKey, state.weekStreamWeeksCount);
+
+        if (!resetScroll) {
+          window.scrollTo(0, previousScrollY);
+        }
+        return;
+      }
+
+      // Vue mensuelle (Desktop & Mobile mode "Mois")
       titleEl.textContent = formattedMonthTitle;
 
       const weekdays = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
@@ -1199,6 +1302,16 @@
       container.className = 'month-board';
       container.innerHTML = rowsHtml.join('');
     }
+
+    // Chargement progressif de semaines supplémentaires lorsqu'on scrolle vers le bas en mode Semaine
+    window.addEventListener('scroll', () => {
+      if (!isMobileViewport() || state.mobileMode !== 'week' || state.isLoading) return;
+      const nearBottom = (window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 360);
+      if (nearBottom && state.weekStreamWeeksCount < 52) {
+        state.weekStreamWeeksCount += 8;
+        render({ resetScroll: false });
+      }
+    }, { passive: true });
 
     function handleCardClick(rowIndex, event) {
       if (!rowIndex) return;
@@ -1455,6 +1568,7 @@
     document.querySelectorAll('[data-mobile-val]').forEach(btn => {
       btn.addEventListener('click', () => {
         state.mobileMode = btn.dataset.mobileVal;
+        state.weekStreamWeeksCount = 14;
         savePrefs();
         render({ resetScroll: true });
       });
@@ -1472,6 +1586,7 @@
       } else {
         const dt = parseIsoDate(state.anchorDateKey);
         state.anchorDateKey = toIsoDate(new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() - 1, 1)));
+        state.weekStreamWeeksCount = 14;
       }
       render({ resetScroll: true });
     });
@@ -1483,6 +1598,7 @@
       } else {
         const dt = parseIsoDate(state.anchorDateKey);
         state.anchorDateKey = toIsoDate(new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + 1, 1)));
+        state.weekStreamWeeksCount = 14;
       }
       render({ resetScroll: true });
     });
@@ -1508,7 +1624,9 @@
     try {
       const prefs = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
       if (prefs.theme === 'light' || prefs.theme === 'dark') state.theme = prefs.theme;
-      if (prefs.mobileMode === 'month' || prefs.mobileMode === 'day') state.mobileMode = prefs.mobileMode;
+      if (prefs.mobileMode === 'month' || prefs.mobileMode === 'day' || prefs.mobileMode === 'week') {
+        state.mobileMode = prefs.mobileMode;
+      }
     } catch (e) {}
 
     updateUndoButton();
