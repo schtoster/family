@@ -127,7 +127,6 @@
       margin-left: auto;
     }
 
-    /* Sélecteur Jour / Semaine / Mois visible uniquement sur mobile */
     .mobile-view-group {
       display: none !important;
     }
@@ -253,7 +252,7 @@
     .dot-special { background: var(--special-border); }
 
     /* =====================================================================
-       GRILLE MENSUELLE DESKTOP (AVEC EN-TÊTE DE SEMAINE PAR LIGNE)
+       GRILLE MENSUELLE DESKTOP
        ===================================================================== */
     .month-board {
       display: flex;
@@ -421,7 +420,7 @@
     }
 
     /* =====================================================================
-       VUE "JOUR" HORIZONTALE SCROLLABLE SUR MOBILE
+       VUE "JOUR" & "SEMAINE" MOBILE
        ===================================================================== */
     .stream-scroller {
       display: flex;
@@ -476,9 +475,6 @@
       line-height: 1.35;
     }
 
-    /* =====================================================================
-       VUE "SEMAINE" CONTINUE SUR MOBILE (2 CARTES DE LARGE + BARRE SÉPARATION)
-       ===================================================================== */
     .week-stream {
       display: flex;
       flex-direction: column;
@@ -516,9 +512,6 @@
       gap: 7px;
     }
 
-    /* =====================================================================
-       MOBILE MODE MOIS : 3 CARTES PAR LIGNE
-       ===================================================================== */
     @media (max-width: 768px) {
       body {
         padding: 10px;
@@ -571,7 +564,7 @@
     }
 
     /* =====================================================================
-       MODALES (NOTES + SWITCH T/B DISCRET & MODIF EN MASSE)
+       MODALES (NOTES, MODIF EN MASSE & COMPTES)
        ===================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -591,7 +584,9 @@
     .modal {
       position: relative;
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
       background: var(--surface-elevated);
       border: 1px solid var(--border-strong);
       border-radius: 18px;
@@ -657,6 +652,7 @@
       flex-direction: column;
       gap: 4px;
       align-items: flex-start;
+      width: 100%;
     }
 
     .field label {
@@ -686,7 +682,6 @@
       border-color: var(--border-strong);
     }
 
-    /* Liste compacte alignée à gauche, non étirée sur toute la largeur */
     .people-list {
       display: flex;
       flex-direction: column;
@@ -725,6 +720,12 @@
       width: 100%;
     }
 
+    @media (max-width: 480px) {
+      .dates-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .modal-footer {
       display: flex;
       justify-content: flex-end;
@@ -751,6 +752,129 @@
       background: var(--accent);
       border-color: var(--accent);
       color: #ffffff;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Onglets & éléments internes de la modale Comptes */
+    .comptes-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 3px;
+    }
+
+    .comptes-tab {
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .comptes-tab.active {
+      background: var(--accent-soft);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .comptes-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .comptes-panel.active {
+      display: flex;
+    }
+
+    .inline-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .inline-choices .check-item {
+      width: auto;
+      min-width: 110px;
+    }
+
+    .balance-box {
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .balance-main {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .balance-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .expenses-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .expense-row {
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .expense-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .expense-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .expense-note {
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      font-style: italic;
+      margin-top: 3px;
+    }
+
+    .expense-amount {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
     }
 
     .state-box {
@@ -806,6 +930,14 @@
           </svg>
         </button>
 
+        <button type="button" class="tool-btn icon-only-btn" id="comptesBtn" title="Comptes" aria-label="Comptes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 7a6 6 0 1 0 0 10"></path>
+            <line x1="5" y1="10" x2="14" y2="10"></line>
+            <line x1="5" y1="14" x2="14" y2="14"></line>
+          </svg>
+        </button>
+
         <div class="seg-group mobile-view-group" role="group" aria-label="Affichage mobile">
           <button type="button" class="seg-btn" data-mobile-val="day">Jour</button>
           <button type="button" class="seg-btn" data-mobile-val="week">Semaine</button>
@@ -846,10 +978,7 @@
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
         </button>
-        
-        <button type="button" id="btn-open-comptes" onclick="window.ComptesModule.open('add')" title="Comptes"> € Comptes
-        </button>
-        
+
         <a class="source-btn icon-only-btn" href="https://docs.google.com/spreadsheets/d/1V5Atp-HZIvmCNPIjqYZioYI8jJI_jWHPtqBB63Ejf_0/edit?gid=491741932#gid=491741932" target="_blank" rel="noopener noreferrer" title="Ouvrir le fichier source Google Sheets" aria-label="Ouvrir le fichier source Google Sheets">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -958,6 +1087,87 @@
     </div>
   </div>
 
+  <!-- Fenêtre Comptes (3 onglets : Ajouter, Équilibre, Détails) -->
+  <div class="modal-backdrop" id="comptesModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="comptesTitle">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="comptesTitle">Comptes</h2>
+          <p class="modal-sub" id="comptesSub">Dépenses partagées, équilibre et historique</p>
+        </div>
+      </div>
+
+      <div class="comptes-tabs" role="tablist">
+        <button type="button" class="comptes-tab active" data-comptes-tab="add">Ajouter</button>
+        <button type="button" class="comptes-tab" data-comptes-tab="balance">Équilibre</button>
+        <button type="button" class="comptes-tab" data-comptes-tab="details">Détails</button>
+      </div>
+
+      <form class="comptes-panel active" id="comptesPanelAdd">
+        <div class="field">
+          <label for="expObjet">Objet</label>
+          <input type="text" id="expObjet" placeholder="Ex. Courses, Essence, Cantine..." required />
+        </div>
+
+        <div class="dates-row">
+          <div class="field">
+            <label for="expDate">Date</label>
+            <input type="date" id="expDate" required />
+          </div>
+          <div class="field">
+            <label for="expMontant">Montant (€)</label>
+            <input type="text" id="expMontant" inputmode="decimal" placeholder="Ex. 45,50" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Qui paye ?</label>
+          <div class="inline-choices">
+            <label class="check-item"><input type="radio" name="expQui" value="Paola" checked /> Paola</label>
+            <label class="check-item"><input type="radio" name="expQui" value="Thomas" /> Thomas</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Pour qui ?</label>
+          <div class="inline-choices">
+            <label class="check-item"><input type="checkbox" id="expPourPaola" checked /> Paola</label>
+            <label class="check-item"><input type="checkbox" id="expPourThomas" checked /> Thomas</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="expNotes">Note (facultatif)</label>
+          <input type="text" id="expNotes" placeholder="Précision ou commentaire..." />
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="closeComptesAddBtn">Fermer</button>
+          <button type="submit" class="btn-primary" id="saveExpenseBtn">Enregistrer</button>
+        </div>
+      </form>
+
+      <div class="comptes-panel" id="comptesPanelBalance">
+        <div class="balance-box">
+          <div class="balance-main" id="balanceSummaryText">Chargement...</div>
+          <div class="balance-sub" id="balanceDetailText">Calculé à partir de l'onglet Comptes</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="closeComptesBalBtn">Fermer</button>
+        </div>
+      </div>
+
+      <div class="comptes-panel" id="comptesPanelDetails">
+        <div class="expenses-list" id="expensesList">
+          <div class="state-box">Chargement...</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="closeComptesDetBtn">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -974,8 +1184,18 @@
       weekStreamWeeksCount: 14,
       editingRowIndex: null,
       editingCode: 'T',
-      history: []
+      history: [],
+      expenses: [],
+      balance: null
     };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -983,6 +1203,37 @@
       el.classList.add('show');
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: state.theme,
+          mobileMode: state.mobileMode
+        }));
+      } catch (e) {}
+    }
+
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const prefs = JSON.parse(raw);
+        if (prefs.theme === 'light' || prefs.theme === 'dark') state.theme = prefs.theme;
+        if (['day', 'week', 'month'].includes(prefs.mobileMode)) state.mobileMode = prefs.mobileMode;
+      } catch (e) {}
+    }
+
+    function applyThemeAndMode() {
+      document.body.setAttribute('data-theme', state.theme);
+      document.body.setAttribute('data-mobile-mode', state.mobileMode);
+
+      document.querySelectorAll('[data-theme-val]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.themeVal === state.theme);
+      });
+      document.querySelectorAll('[data-mobile-val]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mobileVal === state.mobileMode);
+      });
     }
 
     function updateUndoButton() {
@@ -1056,6 +1307,12 @@
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
+    function formatFrenchMonthTitle(dateKey) {
+      const dt = parseIsoDate(dateKey);
+      const label = dt.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+      return label.charAt(0).toUpperCase() + label.slice(1);
+    }
+
     function initDefaultAnchor() {
       const todayIso = getTodayIso();
       if (state.byDateKey.has(todayIso)) {
@@ -1063,6 +1320,8 @@
       } else if (state.days.length) {
         const nearest = state.days.find(d => d.dateKey >= todayIso) || state.days[0];
         state.anchorDateKey = nearest.dateKey;
+      } else {
+        state.anchorDateKey = todayIso;
       }
       state.weekStreamWeeksCount = 14;
     }
@@ -1095,499 +1354,542 @@
       if (item.notes.noe) lines.push(`<div class="note-line"><strong>Noé :</strong> ${escapeHtml(item.notes.noe)}</div>`);
       if (item.notes.paola) lines.push(`<div class="note-line"><strong>Paola :</strong> ${escapeHtml(item.notes.paola)}</div>`);
       if (item.notes.thomas) lines.push(`<div class="note-line"><strong>Thomas :</strong> ${escapeHtml(item.notes.thomas)}</div>`);
-      return lines.length ? `<div class="notes-preview">${lines.join('')}</div>` : '';
+      return lines.join('');
     }
 
-    function renderMonthCard(item, isPlaceholder = false) {
-      if (isPlaceholder || !item) {
-        return `<div class="day-card is-empty"></div>`;
-      }
+    function createDayCardElement(item, extraClass = '') {
+      const card = document.createElement('div');
+      const isSpecial = Boolean(item.isVacances || item.isFerie);
+      card.className = `day-card ${extraClass} ${isSpecial ? 'is-special' : ''}`.trim();
 
-      const isTourc = item.location === 'Tourc.';
-      const locClass = isTourc ? 'tourc' : 'lamb';
+      const locClass = item.location === 'Tourc.' ? 'tourc' : (item.location === 'Lamb.' ? 'lamb' : '');
       const locLabel = formatLocationLabel(item.location);
 
-      const classes = ['day-card'];
-      if (item.isVacances || item.isFerie) classes.push('is-special');
-
-      return `
-        <article class="${classes.join(' ')}" data-row="${item.rowIndex}" data-date="${item.dateKey}" onclick="handleCardClick(${item.rowIndex}, event)">
-          <div class="day-top">
-            <div>
-              <div class="day-date">${escapeHtml(item.dateLabel || item.dateKey)}</div>
-              <div class="day-sub">${escapeHtml(item.dayLabel)}</div>
-            </div>
-            <button type="button" class="edit-btn" title="Modifier les notes" onclick="openModal(${item.rowIndex}, event)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
-              </svg>
-            </button>
+      card.innerHTML = `
+        <div class="day-top">
+          <div>
+            <div class="day-date">${escapeHtml(item.dateLabel || item.dateKey)}</div>
+            <div class="day-sub">${escapeHtml(item.dayLabel || '')}</div>
           </div>
-
-          <div class="loc-pill ${locClass}">
-            <span>${escapeHtml(locLabel)}</span>
-          </div>
-
-          ${buildNotesHtml(item)}
-        </article>
+          <button type="button" class="edit-btn" title="Modifier les notes" aria-label="Modifier les notes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="loc-pill ${locClass}">${escapeHtml(locLabel)}</div>
+        <div class="notes-preview">${buildNotesHtml(item)}</div>
       `;
+
+      card.addEventListener('click', () => toggleLocation(item));
+      card.querySelector('.edit-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openNoteModal(item);
+      });
+
+      return card;
     }
 
-    function renderVerticalDayCard(item) {
-      const isTourc = item.location === 'Tourc.';
-      const locClass = isTourc ? 'tourc' : 'lamb';
-      const locLabel = formatLocationLabel(item.location);
-
-      const classes = ['vertical-card'];
-      if (item.isVacances || item.isFerie) classes.push('is-special');
-
-      return `
-        <article class="${classes.join(' ')}" data-row="${item.rowIndex}" data-date="${item.dateKey}" onclick="handleCardClick(${item.rowIndex}, event)">
-          <div class="day-top">
-            <div>
-              <div class="day-date">${escapeHtml(item.dateLabel || item.dateKey)}</div>
-              <div class="day-sub">${escapeHtml(item.dayLabel)}${item.weekNum ? ` · S${escapeHtml(item.weekNum)}` : ''}</div>
-            </div>
-            <button type="button" class="edit-btn" title="Modifier les notes" onclick="openModal(${item.rowIndex}, event)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
-              </svg>
-            </button>
-          </div>
-
-          <div class="loc-pill ${locClass}">
-            <span>${escapeHtml(locLabel)}</span>
-          </div>
-
-          ${buildNotesHtml(item)}
-        </article>
-      `;
+    function renderWeekdayHeaders() {
+      const el = document.getElementById('weekdayHeaders');
+      const days = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+      el.innerHTML = `<div></div>` + days.map(d => `<div class="weekday-header">${d}</div>`).join('');
     }
 
-    function renderWeekStream(startDateKey, weeksCount) {
-      let weekCursor = getMondayOfWeek(startDateKey);
-      const blocks = [];
+    function renderMonthView(container, titleEl) {
+      const anchor = state.anchorDateKey || getTodayIso();
+      const dt = parseIsoDate(anchor);
+      const year = dt.getUTCFullYear();
+      const month = dt.getUTCMonth();
 
-      for (let w = 0; w < weeksCount; w++) {
-        const weekKeys = Array.from({ length: 7 }, (_, i) => addDays(weekCursor, i));
-        const weekItems = weekKeys.map(k => state.byDateKey.get(k)).filter(Boolean);
-        if (!weekItems.length) {
-          weekCursor = addDays(weekCursor, 7);
-          continue;
+      titleEl.textContent = formatFrenchMonthTitle(anchor);
+
+      const firstOfMonth = new Date(Date.UTC(year, month, 1));
+      const lastOfMonth = new Date(Date.UTC(year, month + 1, 0));
+
+      const startMonday = getMondayOfWeek(toIsoDate(firstOfMonth));
+      const endSunday = (() => {
+        const d = parseIsoDate(toIsoDate(lastOfMonth));
+        const dow = d.getUTCDay();
+        const add = dow === 0 ? 0 : 7 - dow;
+        d.setUTCDate(d.getUTCDate() + add);
+        return toIsoDate(d);
+      })();
+
+      const board = document.createElement('div');
+      board.className = 'month-board';
+
+      let cur = startMonday;
+      while (cur <= endSunday) {
+        const rowEl = document.createElement('div');
+        rowEl.className = 'month-row';
+
+        const weekNum = document.createElement('div');
+        weekNum.className = 'row-week-header';
+        weekNum.textContent = 'S' + getIsoWeekNumber(cur);
+        rowEl.appendChild(weekNum);
+
+        for (let i = 0; i < 7; i++) {
+          const dayKey = addDays(cur, i);
+          const dObj = parseIsoDate(dayKey);
+          const inMonth = dObj.getUTCMonth() === month;
+          const existing = state.byDateKey.get(dayKey);
+
+          if (inMonth && existing) {
+            rowEl.appendChild(createDayCardElement(existing));
+          } else {
+            const empty = document.createElement('div');
+            empty.className = 'day-card is-empty';
+            if (inMonth) {
+              empty.innerHTML = `<div class="day-date">${dayKey.slice(8, 10)}/${dayKey.slice(5, 7)}</div>`;
+            }
+            rowEl.appendChild(empty);
+          }
         }
 
-        const weekNum = (weekItems[0] && weekItems[0].weekNum) || getIsoWeekNumber(weekCursor);
-        const firstLabel = weekItems[0].dateLabel || weekItems[0].dateKey;
-        const lastLabel = weekItems[weekItems.length - 1].dateLabel || weekItems[weekItems.length - 1].dateKey;
-
-        blocks.push(`
-          <section class="week-block">
-            <div class="week-divider">
-              <span>Semaine S${escapeHtml(weekNum)}</span>
-              <span>${escapeHtml(firstLabel)} → ${escapeHtml(lastLabel)}</span>
-            </div>
-            <div class="week-cards-grid">
-              ${weekItems.map(it => renderMonthCard(it, false)).join('')}
-            </div>
-          </section>
-        `);
-
-        weekCursor = addDays(weekCursor, 7);
+        board.appendChild(rowEl);
+        cur = addDays(cur, 7);
       }
 
-      return blocks.join('') || '<div class="state-box">Aucune donnée.</div>';
+      container.innerHTML = '';
+      container.appendChild(board);
     }
 
-    function isMobileViewport() {
-      return window.matchMedia('(max-width: 768px)').matches;
+    function renderMobileDayStream(container, titleEl) {
+      const anchor = state.anchorDateKey || getTodayIso();
+      titleEl.textContent = formatFrenchMonthTitle(anchor);
+
+      const scroller = document.createElement('div');
+      scroller.className = 'stream-scroller';
+
+      const dt = parseIsoDate(anchor);
+      const year = dt.getUTCFullYear();
+      const month = dt.getUTCMonth();
+
+      const monthItems = state.days.filter(d => {
+        if (!d.dateKey) return false;
+        const p = parseIsoDate(d.dateKey);
+        return p.getUTCFullYear() === year && p.getUTCMonth() === month;
+      });
+
+      const list = monthItems.length ? monthItems : state.days.slice(0, 31);
+      list.forEach(item => {
+        scroller.appendChild(createDayCardElement(item, 'vertical-card'));
+      });
+
+      container.innerHTML = '';
+      container.appendChild(scroller);
     }
 
-    function render(options = {}) {
-      const { resetScroll = false } = options;
+    function renderMobileWeekStream(container, titleEl) {
+      const anchor = state.anchorDateKey || getTodayIso();
+      titleEl.textContent = formatFrenchMonthTitle(anchor);
 
-      document.body.setAttribute('data-theme', state.theme);
-      document.body.setAttribute('data-mobile-mode', state.mobileMode);
+      const stream = document.createElement('div');
+      stream.className = 'week-stream';
 
-      document.querySelectorAll('[data-theme-val]').forEach(b => {
-        b.classList.toggle('active', b.dataset.themeVal === state.theme);
-      });
-      document.querySelectorAll('[data-mobile-val]').forEach(b => {
-        b.classList.toggle('active', b.dataset.mobileVal === state.mobileMode);
-      });
+      const startMon = getMondayOfWeek(anchor);
+      for (let w = 0; w < state.weekStreamWeeksCount; w++) {
+        const weekStart = addDays(startMon, w * 7);
+        const weekEnd = addDays(weekStart, 6);
 
-      const headersEl = document.getElementById('weekdayHeaders');
+        const block = document.createElement('div');
+        block.className = 'week-block';
+
+        const divider = document.createElement('div');
+        divider.className = 'week-divider';
+        divider.innerHTML = `<span>Semaine ${getIsoWeekNumber(weekStart)}</span><span>${weekStart.slice(8, 10)}/${weekStart.slice(5, 7)} → ${weekEnd.slice(8, 10)}/${weekEnd.slice(5, 7)}</span>`;
+        block.appendChild(divider);
+
+        const grid = document.createElement('div');
+        grid.className = 'week-cards-grid';
+
+        for (let d = 0; d < 7; d++) {
+          const key = addDays(weekStart, d);
+          const item = state.byDateKey.get(key);
+          if (item) {
+            grid.appendChild(createDayCardElement(item));
+          }
+        }
+
+        block.appendChild(grid);
+        stream.appendChild(block);
+      }
+
+      container.innerHTML = '';
+      container.appendChild(stream);
+    }
+
+    function render({ resetScroll = false } = {}) {
+      renderWeekdayHeaders();
       const container = document.getElementById('calendarContainer');
       const titleEl = document.getElementById('periodTitle');
 
-      if (state.isLoading) {
-        headersEl.innerHTML = '';
+      if (state.isLoading && !state.days.length) {
         titleEl.textContent = 'Chargement en cours...';
-        container.className = '';
         container.innerHTML = '<div class="state-box">Chargement des données en cours...</div>';
         return;
       }
 
-      if (!state.anchorDateKey) {
-        headersEl.innerHTML = '';
-        titleEl.textContent = 'Planning';
-        container.className = '';
-        container.innerHTML = '<div class="state-box">Aucune donnée de planning trouvée.</div>';
-        return;
+      const isMobile = window.innerWidth <= 768;
+      if (isMobile && state.mobileMode === 'day') {
+        renderMobileDayStream(container, titleEl);
+      } else if (isMobile && state.mobileMode === 'week') {
+        renderMobileWeekStream(container, titleEl);
+      } else {
+        renderMonthView(container, titleEl);
       }
 
-      const dt = parseIsoDate(state.anchorDateKey);
-      const year = dt.getUTCFullYear();
-      const month = dt.getUTCMonth();
-      const monthName = new Date(Date.UTC(year, month, 1)).toLocaleDateString('fr-FR', {
-        month: 'long',
-        year: 'numeric',
-        timeZone: 'UTC'
-      });
-      const formattedMonthTitle = monthName.charAt(0).toUpperCase() + monthName.slice(1);
-
-      // Mobile : Mode "Jour" horizontal scrollable
-      if (isMobileViewport() && state.mobileMode === 'day') {
-        const previousScrollLeft = container.classList.contains('stream-scroller') ? container.scrollLeft : 0;
-
-        headersEl.innerHTML = '';
-        titleEl.textContent = formattedMonthTitle;
-        container.className = 'stream-scroller';
-
-        const startIdx = Math.max(0, state.days.findIndex(d => d.dateKey >= state.anchorDateKey));
-        const slice = state.days.slice(startIdx, startIdx + 90);
-        container.innerHTML = slice.map(renderVerticalDayCard).join('') || '<div class="state-box">Aucune donnée.</div>';
-
-        container.scrollLeft = resetScroll ? 0 : previousScrollLeft;
-        return;
+      if (resetScroll) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }
-
-      // Mobile : Mode "Semaine" continu (2 cartes par ligne + barre de séparation entre semaines)
-      if (isMobileViewport() && state.mobileMode === 'week') {
-        const previousScrollY = window.scrollY;
-
-        headersEl.innerHTML = '';
-        titleEl.textContent = `${formattedMonthTitle} · Semaines`;
-        container.className = 'week-stream';
-        container.innerHTML = renderWeekStream(state.anchorDateKey, state.weekStreamWeeksCount);
-
-        if (!resetScroll) {
-          window.scrollTo(0, previousScrollY);
-        }
-        return;
-      }
-
-      // Vue mensuelle (Desktop & Mobile mode "Mois")
-      titleEl.textContent = formattedMonthTitle;
-
-      const weekdays = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
-      headersEl.innerHTML = `
-        <div class="weekday-header">Sem.</div>
-        ${weekdays.map(w => `<div class="weekday-header">${w}</div>`).join('')}
-      `;
-
-      const firstOfMonth = new Date(Date.UTC(year, month, 1));
-      const lastOfMonth = new Date(Date.UTC(year, month + 1, 0));
-      const firstMondayKey = getMondayOfWeek(toIsoDate(firstOfMonth));
-      const lastSundayKey = addDays(getMondayOfWeek(toIsoDate(lastOfMonth)), 6);
-
-      const rowsHtml = [];
-      let cursor = firstMondayKey;
-
-      while (cursor <= lastSundayKey) {
-        const weekKeys = Array.from({ length: 7 }, (_, i) => addDays(cursor, i));
-        const weekItem = weekKeys.map(k => state.byDateKey.get(k)).find(Boolean);
-        const weekNum = (weekItem && weekItem.weekNum) || getIsoWeekNumber(cursor);
-
-        const dayCards = weekKeys.map(k => {
-          const dObj = parseIsoDate(k);
-          const inMonth = dObj.getUTCFullYear() === year && dObj.getUTCMonth() === month;
-          const item = state.byDateKey.get(k);
-          if (!inMonth || !item) {
-            return renderMonthCard(null, true);
-          }
-          return renderMonthCard(item, false);
-        });
-
-        rowsHtml.push(`
-          <div class="month-row">
-            <div class="row-week-header">S${escapeHtml(weekNum)}</div>
-            ${dayCards.join('')}
-          </div>
-        `);
-
-        cursor = addDays(cursor, 7);
-      }
-
-      container.className = 'month-board';
-      container.innerHTML = rowsHtml.join('');
     }
 
-    window.addEventListener('scroll', () => {
-      if (!isMobileViewport() || state.mobileMode !== 'week' || state.isLoading) return;
-      const nearBottom = (window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 360);
-      if (nearBottom && state.weekStreamWeeksCount < 52) {
-        state.weekStreamWeeksCount += 8;
-        render({ resetScroll: false });
-      }
-    }, { passive: true });
-
-    function handleCardClick(rowIndex, event) {
-      if (!rowIndex) return;
-      if (event.target.closest('.edit-btn')) return;
-
-      const item = state.days.find(d => d.rowIndex === rowIndex);
-      if (!item) return;
-
-      pushHistory([{
-        rowIndex: item.rowIndex,
-        location: item.location,
-        code: item.code,
-        notes: item.notes
-      }]);
-
-      const nextLoc = item.location === 'Tourc.' ? 'Lamb.' : 'Tourc.';
+    function toggleLocation(item) {
+      if (!item || !item.rowIndex) return;
+      const nextLoc = item.location === 'Lamb.' ? 'Tourc.' : 'Lamb.';
+      pushHistory([item]);
       item.location = nextLoc;
-      render({ resetScroll: false });
+      render();
+      showToast(`${item.dateLabel || item.dateKey} → ${formatLocationLabel(nextLoc)}`);
 
       apiGet({
         action: 'location',
-        rowIndex: String(rowIndex),
+        rowIndex: item.rowIndex,
         location: nextLoc
-      })
-        .then(() => showToast(`Lieu mis à jour : ${formatLocationLabel(nextLoc)}`))
-        .catch(() => showToast('Erreur lors du changement de lieu'));
+      }).catch(err => {
+        showToast('Erreur sauvegarde : ' + (err.message || err));
+        loadData();
+      });
     }
 
-    function openModal(rowIndex, event) {
-      if (event) event.stopPropagation();
-      const item = state.days.find(d => d.rowIndex === rowIndex);
-      if (!item) return;
-
-      state.editingRowIndex = rowIndex;
+    function openNoteModal(item) {
+      state.editingRowIndex = item.rowIndex;
       state.editingCode = item.code === 'B' ? 'B' : 'T';
+      const codeBtn = document.getElementById('modalCodeBtn');
+      codeBtn.textContent = state.editingCode;
 
-      document.getElementById('modalTitle').textContent = `${item.dayLabel} ${item.dateLabel || item.dateKey}`;
-      document.getElementById('modalSub').textContent = `Lieu actuel : ${formatLocationLabel(item.location)}`;
-      document.getElementById('modalCodeBtn').textContent = state.editingCode;
-
+      document.getElementById('modalTitle').textContent = item.dateLabel || item.dateKey;
+      document.getElementById('modalSub').textContent = item.dayLabel || '';
       document.getElementById('noteCome').value = item.notes.come || '';
       document.getElementById('noteNoe').value = item.notes.noe || '';
       document.getElementById('notePaola').value = item.notes.paola || '';
       document.getElementById('noteThomas').value = item.notes.thomas || '';
 
       document.getElementById('noteModal').classList.add('open');
+      document.getElementById('noteModal').setAttribute('aria-hidden', 'false');
     }
 
-    function closeModal() {
+    function closeNoteModal() {
       document.getElementById('noteModal').classList.remove('open');
+      document.getElementById('noteModal').setAttribute('aria-hidden', 'true');
       state.editingRowIndex = null;
     }
 
-    document.getElementById('modalCodeBtn').addEventListener('click', () => {
+    function saveNoteModal() {
       const item = state.days.find(d => d.rowIndex === state.editingRowIndex);
-      if (item) {
-        pushHistory([{
-          rowIndex: item.rowIndex,
-          location: item.location,
-          code: item.code,
-          notes: item.notes
-        }]);
+      if (!item) {
+        closeNoteModal();
+        return;
       }
 
-      state.editingCode = state.editingCode === 'T' ? 'B' : 'T';
-      document.getElementById('modalCodeBtn').textContent = state.editingCode;
-
-      if (item) {
-        item.code = state.editingCode;
-        apiGet({
-          action: 'code',
-          rowIndex: String(item.rowIndex),
-          code: state.editingCode
-        })
-          .then(() => showToast(`Code enregistré : ${state.editingCode}`))
-          .catch(() => showToast('Erreur code T/B'));
-      }
-    });
-
-    document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
-    document.getElementById('noteModal').addEventListener('click', e => {
-      if (e.target.id === 'noteModal') closeModal();
-    });
-
-    document.getElementById('saveModalBtn').addEventListener('click', () => {
-      const rowIndex = state.editingRowIndex;
-      const item = state.days.find(d => d.rowIndex === rowIndex);
-      if (!item) return;
-
-      pushHistory([{
-        rowIndex: item.rowIndex,
-        location: item.location,
-        code: item.code,
-        notes: item.notes
-      }]);
-
-      const updatedNotes = {
+      const nextNotes = {
         come: document.getElementById('noteCome').value.trim(),
         noe: document.getElementById('noteNoe').value.trim(),
         paola: document.getElementById('notePaola').value.trim(),
         thomas: document.getElementById('noteThomas').value.trim()
       };
+      const nextCode = state.editingCode === 'B' ? 'B' : 'T';
 
-      item.notes = updatedNotes;
-      item.code = state.editingCode;
-      closeModal();
-      render({ resetScroll: false });
+      pushHistory([item]);
+      item.notes = nextNotes;
+      item.code = nextCode;
+      closeNoteModal();
+      render();
+      showToast('Notes enregistrées');
 
-      apiGet({
-        action: 'notes',
-        rowIndex: String(rowIndex),
-        paola: updatedNotes.paola,
-        thomas: updatedNotes.thomas,
-        noe: updatedNotes.noe,
-        come: updatedNotes.come
-      })
-        .then(() => showToast('Notes enregistrées'))
-        .catch(() => showToast('Erreur lors de l\'enregistrement'));
-    });
-
-    /* =====================================================================
-       MODIFICATION EN MASSE
-       ===================================================================== */
-    function openBulkModal() {
-      const base = state.anchorDateKey || getTodayIso();
-      document.getElementById('bulkStartDate').value = base;
-      document.getElementById('bulkEndDate').value = addDays(base, 3);
-      document.getElementById('bulkNoteText').value = '';
-      document.querySelectorAll('#bulkModal .people-list input[type="checkbox"]').forEach(cb => {
-        cb.checked = false;
+      Promise.all([
+        apiGet({
+          action: 'notes',
+          rowIndex: item.rowIndex,
+          paola: nextNotes.paola,
+          thomas: nextNotes.thomas,
+          noe: nextNotes.noe,
+          come: nextNotes.come
+        }),
+        apiGet({
+          action: 'code',
+          rowIndex: item.rowIndex,
+          code: nextCode
+        })
+      ]).catch(err => {
+        showToast('Erreur sauvegarde : ' + (err.message || err));
+        loadData();
       });
+    }
+
+    function openBulkModal() {
+      const anchor = state.anchorDateKey || getTodayIso();
+      document.getElementById('bulkNoteText').value = '';
+      document.querySelectorAll('#bulkModal input[type="checkbox"]').forEach(cb => { cb.checked = false; });
+      document.getElementById('bulkStartDate').value = anchor;
+      document.getElementById('bulkEndDate').value = addDays(anchor, 6);
+
       document.getElementById('bulkModal').classList.add('open');
+      document.getElementById('bulkModal').setAttribute('aria-hidden', 'false');
     }
 
     function closeBulkModal() {
       document.getElementById('bulkModal').classList.remove('open');
+      document.getElementById('bulkModal').setAttribute('aria-hidden', 'true');
     }
 
-    document.getElementById('bulkBtn').addEventListener('click', openBulkModal);
-    document.getElementById('cancelBulkBtn').addEventListener('click', closeBulkModal);
-    document.getElementById('bulkModal').addEventListener('click', e => {
-      if (e.target.id === 'bulkModal') closeBulkModal();
-    });
-
-    document.getElementById('applyBulkBtn').addEventListener('click', () => {
+    function applyBulkChanges() {
       const noteText = document.getElementById('bulkNoteText').value.trim();
-      const startKey = document.getElementById('bulkStartDate').value;
-      const endKey = document.getElementById('bulkEndDate').value;
-      const selectedPeople = Array.from(document.querySelectorAll('#bulkModal .people-list input:checked'))
-        .map(el => el.value);
+      const selectedPeople = Array.from(document.querySelectorAll('#bulkModal input[type="checkbox"]:checked'))
+        .map(cb => cb.value);
+      const startDate = document.getElementById('bulkStartDate').value;
+      const endDate = document.getElementById('bulkEndDate').value;
 
-      if (!startKey || !endKey || startKey > endKey) {
-        showToast('Vérifie les dates de début et de fin');
-        return;
-      }
       if (!selectedPeople.length) {
-        showToast('Coche au moins une personne');
+        showToast('Sélectionne au moins une personne');
+        return;
+      }
+      if (!startDate || !endDate || startDate > endDate) {
+        showToast('Période invalide');
         return;
       }
 
-      const targets = state.days.filter(d => d.dateKey && d.dateKey >= startKey && d.dateKey <= endKey);
+      const targets = state.days.filter(d => d.dateKey && d.dateKey >= startDate && d.dateKey <= endDate);
       if (!targets.length) {
-        showToast('Aucun jour trouvé sur cette période');
+        showToast('Aucun jour sur cette période');
         return;
       }
 
-      pushHistory(targets.map(d => ({
-        rowIndex: d.rowIndex,
-        location: d.location,
-        code: d.code,
-        notes: d.notes
-      })));
-
-      targets.forEach(d => {
+      pushHistory(targets);
+      targets.forEach(item => {
         selectedPeople.forEach(person => {
-          d.notes[person] = noteText;
+          item.notes[person] = noteText;
         });
       });
 
       closeBulkModal();
-      render({ resetScroll: false });
+      render();
+      showToast(`${targets.length} jour(s) mis à jour`);
 
-      Promise.all(targets.map(d => apiGet({
+      Promise.all(targets.map(item => apiGet({
         action: 'notes',
-        rowIndex: String(d.rowIndex),
-        paola: d.notes.paola || '',
-        thomas: d.notes.thomas || '',
-        noe: d.notes.noe || '',
-        come: d.notes.come || ''
-      })))
-        .then(() => showToast(`Modifié sur ${targets.length} jour(s)`))
-        .catch(() => showToast('Erreur partielle lors de la modif en masse'));
-    });
+        rowIndex: item.rowIndex,
+        paola: item.notes.paola,
+        thomas: item.notes.thomas,
+        noe: item.notes.noe,
+        come: item.notes.come
+      }))).catch(err => {
+        showToast('Erreur sauvegarde : ' + (err.message || err));
+        loadData();
+      });
+    }
 
-    /* =====================================================================
-       RETOUR ARRIÈRE (UNDO)
-       ===================================================================== */
-    document.getElementById('undoBtn').addEventListener('click', () => {
+    function performUndo() {
       const prevSnapshots = state.history.pop();
       updateUndoButton();
       if (!prevSnapshots || !prevSnapshots.length) return;
 
-      const toSync = [];
       prevSnapshots.forEach(snap => {
         const item = state.days.find(d => d.rowIndex === snap.rowIndex);
-        if (!item) return;
-
-        const locChanged = item.location !== snap.location;
-        const codeChanged = item.code !== snap.code;
-        const notesChanged = JSON.stringify(item.notes) !== JSON.stringify(snap.notes);
-
-        item.location = snap.location;
-        item.code = snap.code;
-        item.notes = { ...snap.notes };
-
-        toSync.push({ item, locChanged, codeChanged, notesChanged });
-      });
-
-      render({ resetScroll: false });
-
-      const requests = [];
-      toSync.forEach(({ item, locChanged, codeChanged, notesChanged }) => {
-        if (locChanged) {
-          requests.push(apiGet({ action: 'location', rowIndex: String(item.rowIndex), location: item.location }));
-        }
-        if (codeChanged) {
-          requests.push(apiGet({ action: 'code', rowIndex: String(item.rowIndex), code: item.code }));
-        }
-        if (notesChanged) {
-          requests.push(apiGet({
-            action: 'notes',
-            rowIndex: String(item.rowIndex),
-            paola: item.notes.paola || '',
-            thomas: item.notes.thomas || '',
-            noe: item.notes.noe || '',
-            come: item.notes.come || ''
-          }));
+        if (item) {
+          item.location = snap.location;
+          item.code = snap.code;
+          item.notes = { ...snap.notes };
         }
       });
 
-      Promise.all(requests)
-        .then(() => showToast('Action annulée'))
-        .catch(() => showToast('Erreur lors du retour arrière'));
-    });
+      render();
+      showToast('Modification annulée');
 
+      Promise.all(prevSnapshots.map(snap => Promise.all([
+        apiGet({ action: 'location', rowIndex: snap.rowIndex, location: snap.location }),
+        apiGet({ action: 'code', rowIndex: snap.rowIndex, code: snap.code }),
+        apiGet({
+          action: 'notes',
+          rowIndex: snap.rowIndex,
+          paola: snap.notes.paola,
+          thomas: snap.notes.thomas,
+          noe: snap.notes.noe,
+          come: snap.notes.come
+        })
+      ]))).catch(err => {
+        showToast('Erreur annulation : ' + (err.message || err));
+        loadData();
+      });
+    }
+
+    function shiftMonth(deltaMonths) {
+      const anchor = state.anchorDateKey || getTodayIso();
+      const dt = parseIsoDate(anchor);
+      const next = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + deltaMonths, 1));
+      state.anchorDateKey = toIsoDate(next);
+      render({ resetScroll: true });
+    }
+
+    /* =====================================================================
+       MODULE COMPTES (3 ONGLETS : AJOUTER, ÉQUILIBRE, DÉTAILS)
+       ===================================================================== */
+    function formatEuro(num) {
+      const n = Number(num || 0);
+      return n.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    function computeFallbackBalance(items) {
+      let thomasOwesPaola = 0;
+      (items || []).forEach(it => {
+        const amt = Number(it.amount || 0);
+        if (!amt || amt <= 0) return;
+        if (it.qui === 'Paola') {
+          if (it.pourQui === 'Les deux') thomasOwesPaola += 0.5 * amt;
+          else if (it.pourQui === 'Thomas') thomasOwesPaola += amt;
+        } else if (it.qui === 'Thomas') {
+          if (it.pourQui === 'Les deux') thomasOwesPaola -= 0.5 * amt;
+          else if (it.pourQui === 'Paola') thomasOwesPaola -= amt;
+        }
+      });
+      const rounded = Math.round(thomasOwesPaola * 100) / 100;
+      if (Math.abs(rounded) < 0.005) {
+        return { summary: 'Comptes équilibrés (0,00 €)' };
+      }
+      if (rounded > 0) {
+        return { summary: `Thomas doit ${formatEuro(Math.abs(rounded))} à Paola` };
+      }
+      return { summary: `Paola doit ${formatEuro(Math.abs(rounded))} à Thomas` };
+    }
+
+    function renderComptesContent() {
+      const bal = state.balance || computeFallbackBalance(state.expenses);
+      document.getElementById('balanceSummaryText').textContent = bal.summary;
+
+      const listEl = document.getElementById('expensesList');
+      const reversed = [...(state.expenses || [])].reverse();
+      if (!reversed.length) {
+        listEl.innerHTML = '<div class="state-box">Aucune dépense enregistrée.</div>';
+        return;
+      }
+
+      listEl.innerHTML = reversed.map(it => `
+        <div class="expense-row">
+          <div>
+            <div class="expense-title">${escapeHtml(it.objet)}</div>
+            <div class="expense-meta">${escapeHtml(it.date || '')} · Payé par <strong>${escapeHtml(it.qui)}</strong> · Pour : ${escapeHtml(it.pourQui)}</div>
+            ${it.notes ? `<div class="expense-note">${escapeHtml(it.notes)}</div>` : ''}
+          </div>
+          <div class="expense-amount">${escapeHtml(formatEuro(it.amount))}</div>
+        </div>
+      `).join('');
+    }
+
+    function loadComptesData() {
+      return apiGet({ action: 'accounts' }).then(data => {
+        state.expenses = Array.isArray(data.items) ? data.items : [];
+        state.balance = data.balance || computeFallbackBalance(state.expenses);
+        renderComptesContent();
+      }).catch(err => {
+        document.getElementById('balanceSummaryText').textContent = 'Erreur de chargement';
+        document.getElementById('expensesList').innerHTML =
+          `<div class="state-box">${escapeHtml(err.message || err)}</div>`;
+      });
+    }
+
+    function switchComptesTab(tabName) {
+      document.querySelectorAll('.comptes-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.comptesTab === tabName);
+      });
+      document.getElementById('comptesPanelAdd').classList.toggle('active', tabName === 'add');
+      document.getElementById('comptesPanelBalance').classList.toggle('active', tabName === 'balance');
+      document.getElementById('comptesPanelDetails').classList.toggle('active', tabName === 'details');
+    }
+
+    function openComptesModal(initialTab = 'add') {
+      document.getElementById('expDate').value = getTodayIso();
+      switchComptesTab(initialTab);
+      document.getElementById('comptesModal').classList.add('open');
+      document.getElementById('comptesModal').setAttribute('aria-hidden', 'false');
+      loadComptesData();
+    }
+
+    function closeComptesModal() {
+      document.getElementById('comptesModal').classList.remove('open');
+      document.getElementById('comptesModal').setAttribute('aria-hidden', 'true');
+    }
+
+    function handleExpenseSubmit(e) {
+      e.preventDefault();
+      const objet = document.getElementById('expObjet').value.trim();
+      const dateVal = document.getElementById('expDate').value;
+      const montantRaw = document.getElementById('expMontant').value.trim();
+      const quiRadio = document.querySelector('input[name="expQui"]:checked');
+      const qui = quiRadio ? quiRadio.value : 'Paola';
+      const pPaola = document.getElementById('expPourPaola').checked;
+      const pThomas = document.getElementById('expPourThomas').checked;
+      const notes = document.getElementById('expNotes').value.trim();
+
+      if (!pPaola && !pThomas) {
+        showToast('Coche au moins une personne dans « Pour qui ? »');
+        return;
+      }
+
+      const pourQui = (pPaola && pThomas) ? 'Les deux' : (pPaola ? 'Paola' : 'Thomas');
+      const amountNum = parseFloat(montantRaw.replace(',', '.'));
+      if (!objet || isNaN(amountNum) || amountNum <= 0) {
+        showToast('Vérifie l’objet et le montant');
+        return;
+      }
+
+      const saveBtn = document.getElementById('saveExpenseBtn');
+      saveBtn.disabled = true;
+
+      apiGet({
+        action: 'addExpense',
+        objet,
+        date: dateVal,
+        qui,
+        combien: String(amountNum),
+        pourQui,
+        notes
+      }).then(res => {
+        if (res.accounts && Array.isArray(res.accounts.items)) {
+          state.expenses = res.accounts.items;
+          state.balance = res.accounts.balance || computeFallbackBalance(state.expenses);
+          renderComptesContent();
+        } else {
+          loadComptesData();
+        }
+        document.getElementById('expObjet').value = '';
+        document.getElementById('expMontant').value = '';
+        document.getElementById('expNotes').value = '';
+        document.getElementById('expDate').value = getTodayIso();
+        showToast('Dépense enregistrée');
+      }).catch(err => {
+        showToast('Erreur : ' + (err.message || err));
+      }).finally(() => {
+        saveBtn.disabled = false;
+      });
+    }
+
+    /* =====================================================================
+       ÉVÉNEMENTS & INITIALISATION
+       ===================================================================== */
     document.querySelectorAll('[data-theme-val]').forEach(btn => {
       btn.addEventListener('click', () => {
         state.theme = btn.dataset.themeVal;
         savePrefs();
-        render({ resetScroll: false });
+        applyThemeAndMode();
       });
     });
 
     document.querySelectorAll('[data-mobile-val]').forEach(btn => {
       btn.addEventListener('click', () => {
         state.mobileMode = btn.dataset.mobileVal;
-        state.weekStreamWeeksCount = 14;
         savePrefs();
+        applyThemeAndMode();
         render({ resetScroll: true });
       });
     });
@@ -1597,60 +1899,34 @@
       render({ resetScroll: true });
     });
 
-    document.getElementById('prevBtn').addEventListener('click', () => {
-      if (!state.anchorDateKey) return;
-      if (isMobileViewport() && state.mobileMode === 'day') {
-        state.anchorDateKey = addDays(state.anchorDateKey, -7);
-      } else {
-        const dt = parseIsoDate(state.anchorDateKey);
-        state.anchorDateKey = toIsoDate(new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() - 1, 1)));
-        state.weekStreamWeeksCount = 14;
-      }
-      render({ resetScroll: true });
+    document.getElementById('prevBtn').addEventListener('click', () => shiftMonth(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => shiftMonth(1));
+    document.getElementById('undoBtn').addEventListener('click', performUndo);
+    document.getElementById('bulkBtn').addEventListener('click', openBulkModal);
+    document.getElementById('cancelBulkBtn').addEventListener('click', closeBulkModal);
+    document.getElementById('applyBulkBtn').addEventListener('click', applyBulkChanges);
+
+    document.getElementById('modalCodeBtn').addEventListener('click', () => {
+      state.editingCode = state.editingCode === 'B' ? 'T' : 'B';
+      document.getElementById('modalCodeBtn').textContent = state.editingCode;
     });
+    document.getElementById('cancelModalBtn').addEventListener('click', closeNoteModal);
+    document.getElementById('saveModalBtn').addEventListener('click', saveNoteModal);
 
-    document.getElementById('nextBtn').addEventListener('click', () => {
-      if (!state.anchorDateKey) return;
-      if (isMobileViewport() && state.mobileMode === 'day') {
-        state.anchorDateKey = addDays(state.anchorDateKey, 7);
-      } else {
-        const dt = parseIsoDate(state.anchorDateKey);
-        state.anchorDateKey = toIsoDate(new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + 1, 1)));
-        state.weekStreamWeeksCount = 14;
-      }
-      render({ resetScroll: true });
+    document.getElementById('comptesBtn').addEventListener('click', () => openComptesModal('add'));
+    document.querySelectorAll('.comptes-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchComptesTab(btn.dataset.comptesTab));
     });
+    document.getElementById('comptesPanelAdd').addEventListener('submit', handleExpenseSubmit);
+    document.getElementById('closeComptesAddBtn').addEventListener('click', closeComptesModal);
+    document.getElementById('closeComptesBalBtn').addEventListener('click', closeComptesModal);
+    document.getElementById('closeComptesDetBtn').addEventListener('click', closeComptesModal);
 
-    window.addEventListener('resize', () => {
-      render({ resetScroll: false });
-    });
+    window.addEventListener('resize', () => render());
 
-    function savePrefs() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ theme: state.theme, mobileMode: state.mobileMode }));
-      } catch (e) {}
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    try {
-      const prefs = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      if (prefs.theme === 'light' || prefs.theme === 'dark') state.theme = prefs.theme;
-      if (prefs.mobileMode === 'month' || prefs.mobileMode === 'day' || prefs.mobileMode === 'week') {
-        state.mobileMode = prefs.mobileMode;
-      }
-    } catch (e) {}
-
-    updateUndoButton();
-    render({ resetScroll: true });
+    loadPrefs();
+    applyThemeAndMode();
     loadData();
   </script>
-  <script src="comptes.js"></script>
 </body>
 </html>
