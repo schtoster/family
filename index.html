@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>planning</title>
+  <title>Planning</title>
   <style>
     /* =====================================================================
        THÈMES : NUIT VIOLETTE (DARK) & BENTO SOBRE (LIGHT)
@@ -103,7 +103,7 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -113,22 +113,23 @@
       letter-spacing: -0.02em;
     }
 
-    .sheet-link {
+    /* Bouton source style Schtothèque */
+    .source-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-size: 0.76rem;
+      gap: 6px;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--text-muted);
       text-decoration: none;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: var(--bg);
+      background: var(--surface-elevated);
       border: 1px solid var(--border);
       transition: all 0.15s ease;
     }
 
-    .sheet-link:hover {
+    .source-pill:hover {
       color: var(--text);
       border-color: var(--border-strong);
     }
@@ -160,7 +161,8 @@
     }
 
     .seg-btn,
-    .nav-btn {
+    .nav-btn,
+    .tool-btn {
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-muted);
@@ -169,17 +171,27 @@
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       transition: all 0.15s ease;
     }
 
-    .nav-btn {
+    .nav-btn,
+    .tool-btn {
       background: var(--surface-elevated);
       border-color: var(--border);
       color: var(--text);
     }
 
+    .tool-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
     .seg-btn:hover,
-    .nav-btn:hover {
+    .nav-btn:hover,
+    .tool-btn:not(:disabled):hover {
       color: var(--text);
       border-color: var(--border-strong);
     }
@@ -404,42 +416,59 @@
     }
 
     /* =====================================================================
-       VUE "EN LIGNE" SCROLLABLE SUR MOBILE
+       VUE "EN LIGNE" HORIZONTALE SCROLLABLE SUR MOBILE (CARTES VERTICALES)
        ===================================================================== */
-    .stream-list {
+    .stream-scroller {
+      display: flex;
+      flex-direction: row;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      padding-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .vertical-card {
+      flex: 0 0 66vw;
+      max-width: 280px;
+      min-height: 360px;
+      scroll-snap-align: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-    }
-
-    .stream-week-divider {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-soft);
-      padding: 4px 2px 0;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .stream-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
       cursor: pointer;
       box-shadow: var(--shadow);
     }
 
-    .stream-card.is-special {
+    .vertical-card.is-special {
       background: var(--special-bg);
       border-color: var(--special-border);
     }
 
-    .stream-card .note-line {
+    .vertical-card .day-date {
+      font-size: 0.92rem;
+    }
+
+    .vertical-card .loc-pill {
+      padding: 8px 10px;
+      font-size: 0.85rem;
+    }
+
+    .vertical-card .notes-preview {
+      gap: 7px;
+      font-size: 0.82rem;
+      margin-top: 4px;
+    }
+
+    .vertical-card .note-line {
       white-space: normal;
+      overflow: visible;
+      text-overflow: unset;
+      line-height: 1.35;
     }
 
     @media (max-width: 768px) {
@@ -466,7 +495,7 @@
     }
 
     /* =====================================================================
-       MODALE D'ÉDITION (NOTES + SWITCH T/B DISCRET)
+       MODALES (NOTES + SWITCH T/B DISCRET & MODIF EN MASSE)
        ===================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -575,6 +604,37 @@
       border-color: var(--border-strong);
     }
 
+    .checks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-item input {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .dates-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
     .modal-footer {
       display: flex;
       justify-content: flex-end;
@@ -639,13 +699,22 @@
   <div class="container">
     <header class="topbar">
       <div class="brand">
-        <h1>planning</h1>
-        <a class="sheet-link" href="https://docs.google.com/spreadsheets/d/12MiLXD76br9BpNlBPn38IEqD4tF_nEAa0Im5gru3D5o/edit" target="_blank" rel="noopener noreferrer">
-          Source (Family Orga) ↗
+        <h1>Planning</h1>
+        <a class="source-pill" href="https://docs.google.com/spreadsheets/d/12MiLXD76br9BpNlBPn38IEqD4tF_nEAa0Im5gru3D5o/edit" target="_blank" rel="noopener noreferrer" title="Ouvrir le Google Sheet Family Orga">
+          <span>Family Orga</span>
+          <span>↗</span>
         </a>
       </div>
 
       <div class="controls">
+        <button type="button" class="tool-btn" id="undoBtn" disabled title="Retour arrière sur la dernière action">
+          ↶ Retour
+        </button>
+
+        <button type="button" class="tool-btn" id="bulkBtn" title="Modification en masse sur une période">
+          ✎ En masse
+        </button>
+
         <div class="seg-group mobile-view-group" role="group" aria-label="Affichage mobile">
           <button type="button" class="seg-btn active" data-mobile-val="month">Mois</button>
           <button type="button" class="seg-btn" data-mobile-val="stream">En ligne</button>
@@ -677,7 +746,7 @@
     </main>
   </div>
 
-  <!-- Fenêtre d'édition des notes + switch T/B discret -->
+  <!-- Fenêtre d'édition des notes d'un jour + switch T/B discret -->
   <div class="modal-backdrop" id="noteModal" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button type="button" class="code-switch-btn" id="modalCodeBtn" title="Basculer T / B">T</button>
@@ -690,6 +759,16 @@
       </div>
 
       <div class="field">
+        <label for="noteCome">Côme</label>
+        <input type="text" id="noteCome" />
+      </div>
+
+      <div class="field">
+        <label for="noteNoe">Noé</label>
+        <input type="text" id="noteNoe" />
+      </div>
+
+      <div class="field">
         <label for="notePaola">Paola</label>
         <input type="text" id="notePaola" />
       </div>
@@ -699,19 +778,52 @@
         <input type="text" id="noteThomas" />
       </div>
 
-      <div class="field">
-        <label for="noteNoe">Noé</label>
-        <input type="text" id="noteNoe" />
-      </div>
-
-      <div class="field">
-        <label for="noteCome">Côme</label>
-        <input type="text" id="noteCome" />
-      </div>
-
       <div class="modal-footer">
         <button type="button" class="btn-secondary" id="cancelModalBtn">Annuler</button>
         <button type="button" class="btn-primary" id="saveModalBtn">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fenêtre de modification en masse -->
+  <div class="modal-backdrop" id="bulkModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bulkTitle">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="bulkTitle">Modification en masse</h2>
+          <p class="modal-sub">Applique une note aux personnes cochées sur la période choisie</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="bulkNoteText">Note à appliquer</label>
+        <input type="text" id="bulkNoteText" placeholder="Ex. permission, école..." />
+      </div>
+
+      <div class="field">
+        <label>Personnes concernées</label>
+        <div class="checks-grid">
+          <label class="check-item"><input type="checkbox" value="come" checked /> Côme</label>
+          <label class="check-item"><input type="checkbox" value="noe" /> Noé</label>
+          <label class="check-item"><input type="checkbox" value="paola" /> Paola</label>
+          <label class="check-item"><input type="checkbox" value="thomas" /> Thomas</label>
+        </div>
+      </div>
+
+      <div class="dates-row">
+        <div class="field">
+          <label for="bulkStartDate">Date de début</label>
+          <input type="date" id="bulkStartDate" />
+        </div>
+        <div class="field">
+          <label for="bulkEndDate">Date de fin</label>
+          <input type="date" id="bulkEndDate" />
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="cancelBulkBtn">Annuler</button>
+        <button type="button" class="btn-primary" id="applyBulkBtn">Valider</button>
       </div>
     </div>
   </div>
@@ -720,7 +832,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycby-KZFq2MFJkIP7v4WVLJvx6Wfx5z0We-qqZ3K3SFcZwL4tQY_dePlwEYXDlg6GoecH/exec';
-    const STORAGE_KEY = 'come_planning_prefs_v2';
+    const STORAGE_KEY = 'come_planning_prefs_v3';
 
     const state = {
       theme: 'dark',
@@ -730,7 +842,8 @@
       byDateKey: new Map(),
       anchorDateKey: '',
       editingRowIndex: null,
-      editingCode: 'T'
+      editingCode: 'T',
+      history: [] // Pile de snapshots pour le retour arrière
     };
 
     function showToast(msg) {
@@ -739,6 +852,22 @@
       el.classList.add('show');
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function updateUndoButton() {
+      document.getElementById('undoBtn').disabled = state.history.length === 0;
+    }
+
+    function pushHistory(snapshots) {
+      // snapshots: tableau d'objets { rowIndex, location, code, notes: { come, noe, paola, thomas } }
+      state.history.push(snapshots.map(s => ({
+        rowIndex: s.rowIndex,
+        location: s.location,
+        code: s.code,
+        notes: { ...s.notes }
+      })));
+      if (state.history.length > 25) state.history.shift();
+      updateUndoButton();
     }
 
     function apiGet(params) {
@@ -829,12 +958,13 @@
       return state.byDateKey.get(prevKey) || null;
     }
 
+    // Ordre demandé : Côme, Noé, Paola, Thomas
     function buildNotesHtml(item) {
       const lines = [];
+      if (item.notes.come) lines.push(`<div class="note-line"><strong>Côme :</strong> ${escapeHtml(item.notes.come)}</div>`);
+      if (item.notes.noe) lines.push(`<div class="note-line"><strong>Noé :</strong> ${escapeHtml(item.notes.noe)}</div>`);
       if (item.notes.paola) lines.push(`<div class="note-line"><strong>Paola :</strong> ${escapeHtml(item.notes.paola)}</div>`);
       if (item.notes.thomas) lines.push(`<div class="note-line"><strong>Thomas :</strong> ${escapeHtml(item.notes.thomas)}</div>`);
-      if (item.notes.noe) lines.push(`<div class="note-line"><strong>Noé :</strong> ${escapeHtml(item.notes.noe)}</div>`);
-      if (item.notes.come) lines.push(`<div class="note-line"><strong>Côme :</strong> ${escapeHtml(item.notes.come)}</div>`);
       return lines.length ? `<div class="notes-preview">${lines.join('')}</div>` : '';
     }
 
@@ -876,21 +1006,22 @@
       `;
     }
 
-    function renderStreamCard(item) {
+    function renderVerticalStreamCard(item) {
       const isTourc = item.location === 'Tourc.';
       const locClass = isTourc ? 'tourc' : 'lamb';
       const locLabel = formatLocationLabel(item.location);
       const prev = getPreviousDayItem(item.dateKey);
       const arrivedYesterday = prev && prev.location && item.location && prev.location !== item.location;
 
-      const classes = ['stream-card'];
+      const classes = ['vertical-card'];
       if (item.isVacances || item.isFerie) classes.push('is-special');
 
       return `
         <article class="${classes.join(' ')}" data-row="${item.rowIndex}" onclick="handleCardClick(${item.rowIndex}, event)">
           <div class="day-top">
             <div>
-              <div class="day-date">${escapeHtml(item.dayLabel)} ${escapeHtml(item.dateLabel || item.dateKey)}</div>
+              <div class="day-date">${escapeHtml(item.dateLabel || item.dateKey)}</div>
+              <div class="day-sub">${escapeHtml(item.dayLabel)}${item.weekNum ? ` · S${escapeHtml(item.weekNum)}` : ''}</div>
             </div>
             <button type="button" class="edit-btn" title="Modifier les notes" onclick="openModal(${item.rowIndex}, event)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -944,31 +1075,19 @@
         return;
       }
 
-      // Mode "en ligne" scrollable uniquement sur mobile quand sélectionné
+      // Mode "en ligne" horizontal scrollable uniquement sur mobile quand sélectionné
       if (isMobileViewport() && state.mobileMode === 'stream') {
         headersEl.innerHTML = '';
-        titleEl.textContent = 'Chronologie (scroll)';
-        container.className = 'stream-list';
+        titleEl.textContent = 'Défilement horizontal';
+        container.className = 'stream-scroller';
 
         const startIdx = Math.max(0, state.days.findIndex(d => d.dateKey >= state.anchorDateKey));
         const slice = state.days.slice(startIdx, startIdx + 60);
-        let lastWeek = '';
-        const parts = [];
-
-        slice.forEach(item => {
-          const wk = item.weekNum || getIsoWeekNumber(item.dateKey);
-          if (wk && wk !== lastWeek) {
-            lastWeek = wk;
-            parts.push(`<div class="stream-week-divider">Semaine ${escapeHtml(wk)}</div>`);
-          }
-          parts.push(renderStreamCard(item));
-        });
-
-        container.innerHTML = parts.join('') || '<div class="state-box">Aucune donnée.</div>';
+        container.innerHTML = slice.map(renderVerticalStreamCard).join('') || '<div class="state-box">Aucune donnée.</div>';
         return;
       }
 
-      // Vue mensuelle avec en-tête de numéro de semaine par ligne sur desktop
+      // Vue mensuelle (desktop et mobile mode Mois)
       const dt = parseIsoDate(state.anchorDateKey);
       const year = dt.getUTCFullYear();
       const month = dt.getUTCMonth();
@@ -1029,6 +1148,13 @@
       const item = state.days.find(d => d.rowIndex === rowIndex);
       if (!item) return;
 
+      pushHistory([{
+        rowIndex: item.rowIndex,
+        location: item.location,
+        code: item.code,
+        notes: item.notes
+      }]);
+
       const nextLoc = item.location === 'Tourc.' ? 'Lamb.' : 'Tourc.';
       item.location = nextLoc;
       render();
@@ -1054,10 +1180,10 @@
       document.getElementById('modalSub').textContent = `Lieu actuel : ${formatLocationLabel(item.location)}`;
       document.getElementById('modalCodeBtn').textContent = state.editingCode;
 
+      document.getElementById('noteCome').value = item.notes.come || '';
+      document.getElementById('noteNoe').value = item.notes.noe || '';
       document.getElementById('notePaola').value = item.notes.paola || '';
       document.getElementById('noteThomas').value = item.notes.thomas || '';
-      document.getElementById('noteNoe').value = item.notes.noe || '';
-      document.getElementById('noteCome').value = item.notes.come || '';
 
       document.getElementById('noteModal').classList.add('open');
     }
@@ -1068,10 +1194,19 @@
     }
 
     document.getElementById('modalCodeBtn').addEventListener('click', () => {
+      const item = state.days.find(d => d.rowIndex === state.editingRowIndex);
+      if (item) {
+        pushHistory([{
+          rowIndex: item.rowIndex,
+          location: item.location,
+          code: item.code,
+          notes: item.notes
+        }]);
+      }
+
       state.editingCode = state.editingCode === 'T' ? 'B' : 'T';
       document.getElementById('modalCodeBtn').textContent = state.editingCode;
 
-      const item = state.days.find(d => d.rowIndex === state.editingRowIndex);
       if (item) {
         item.code = state.editingCode;
         apiGet({
@@ -1094,11 +1229,18 @@
       const item = state.days.find(d => d.rowIndex === rowIndex);
       if (!item) return;
 
+      pushHistory([{
+        rowIndex: item.rowIndex,
+        location: item.location,
+        code: item.code,
+        notes: item.notes
+      }]);
+
       const updatedNotes = {
-        paola: document.getElementById('notePaola').value.trim(),
-        thomas: document.getElementById('noteThomas').value.trim(),
+        come: document.getElementById('noteCome').value.trim(),
         noe: document.getElementById('noteNoe').value.trim(),
-        come: document.getElementById('noteCome').value.trim()
+        paola: document.getElementById('notePaola').value.trim(),
+        thomas: document.getElementById('noteThomas').value.trim()
       };
 
       item.notes = updatedNotes;
@@ -1116,6 +1258,128 @@
       })
         .then(() => showToast('Notes enregistrées'))
         .catch(() => showToast('Erreur lors de l\'enregistrement'));
+    });
+
+    /* =====================================================================
+       MODIFICATION EN MASSE
+       ===================================================================== */
+    function openBulkModal() {
+      const base = state.anchorDateKey || toIsoDate(new Date());
+      document.getElementById('bulkStartDate').value = base;
+      document.getElementById('bulkEndDate').value = addDays(base, 3);
+      document.getElementById('bulkNoteText').value = '';
+      document.getElementById('bulkModal').classList.add('open');
+    }
+
+    function closeBulkModal() {
+      document.getElementById('bulkModal').classList.remove('open');
+    }
+
+    document.getElementById('bulkBtn').addEventListener('click', openBulkModal);
+    document.getElementById('cancelBulkBtn').addEventListener('click', closeBulkModal);
+    document.getElementById('bulkModal').addEventListener('click', e => {
+      if (e.target.id === 'bulkModal') closeBulkModal();
+    });
+
+    document.getElementById('applyBulkBtn').addEventListener('click', () => {
+      const noteText = document.getElementById('bulkNoteText').value.trim();
+      const startKey = document.getElementById('bulkStartDate').value;
+      const endKey = document.getElementById('bulkEndDate').value;
+      const selectedPeople = Array.from(document.querySelectorAll('#bulkModal .checks-grid input:checked'))
+        .map(el => el.value);
+
+      if (!startKey || !endKey || startKey > endKey) {
+        showToast('Vérifie les dates de début et de fin');
+        return;
+      }
+      if (!selectedPeople.length) {
+        showToast('Coche au moins une personne');
+        return;
+      }
+
+      const targets = state.days.filter(d => d.dateKey && d.dateKey >= startKey && d.dateKey <= endKey);
+      if (!targets.length) {
+        showToast('Aucun jour trouvé sur cette période');
+        return;
+      }
+
+      pushHistory(targets.map(d => ({
+        rowIndex: d.rowIndex,
+        location: d.location,
+        code: d.code,
+        notes: d.notes
+      })));
+
+      targets.forEach(d => {
+        selectedPeople.forEach(person => {
+          d.notes[person] = noteText;
+        });
+      });
+
+      closeBulkModal();
+      render();
+
+      Promise.all(targets.map(d => apiGet({
+        action: 'notes',
+        rowIndex: String(d.rowIndex),
+        paola: d.notes.paola || '',
+        thomas: d.notes.thomas || '',
+        noe: d.notes.noe || '',
+        come: d.notes.come || ''
+      })))
+        .then(() => showToast(`Modifié sur ${targets.length} jour(s)`))
+        .catch(() => showToast('Erreur partielle lors de la modif en masse'));
+    });
+
+    /* =====================================================================
+       RETOUR ARRIÈRE (UNDO)
+       ===================================================================== */
+    document.getElementById('undoBtn').addEventListener('click', () => {
+      const prevSnapshots = state.history.pop();
+      updateUndoButton();
+      if (!prevSnapshots || !prevSnapshots.length) return;
+
+      const toSync = [];
+      prevSnapshots.forEach(snap => {
+        const item = state.days.find(d => d.rowIndex === snap.rowIndex);
+        if (!item) return;
+
+        const locChanged = item.location !== snap.location;
+        const codeChanged = item.code !== snap.code;
+        const notesChanged = JSON.stringify(item.notes) !== JSON.stringify(snap.notes);
+
+        item.location = snap.location;
+        item.code = snap.code;
+        item.notes = { ...snap.notes };
+
+        toSync.push({ item, locChanged, codeChanged, notesChanged });
+      });
+
+      render();
+
+      const requests = [];
+      toSync.forEach(({ item, locChanged, codeChanged, notesChanged }) => {
+        if (locChanged) {
+          requests.push(apiGet({ action: 'location', rowIndex: String(item.rowIndex), location: item.location }));
+        }
+        if (codeChanged) {
+          requests.push(apiGet({ action: 'code', rowIndex: String(item.rowIndex), code: item.code }));
+        }
+        if (notesChanged) {
+          requests.push(apiGet({
+            action: 'notes',
+            rowIndex: String(item.rowIndex),
+            paola: item.notes.paola || '',
+            thomas: item.notes.thomas || '',
+            noe: item.notes.noe || '',
+            come: item.notes.come || ''
+          }));
+        }
+      });
+
+      Promise.all(requests)
+        .then(() => showToast('Action annulée'))
+        .catch(() => showToast('Erreur lors du retour arrière'));
     });
 
     document.querySelectorAll('[data-theme-val]').forEach(btn => {
@@ -1142,7 +1406,7 @@
     document.getElementById('prevBtn').addEventListener('click', () => {
       if (!state.anchorDateKey) return;
       if (isMobileViewport() && state.mobileMode === 'stream') {
-        state.anchorDateKey = addDays(state.anchorDateKey, -14);
+        state.anchorDateKey = addDays(state.anchorDateKey, -7);
       } else {
         const dt = parseIsoDate(state.anchorDateKey);
         state.anchorDateKey = toIsoDate(new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() - 1, 1)));
@@ -1153,7 +1417,7 @@
     document.getElementById('nextBtn').addEventListener('click', () => {
       if (!state.anchorDateKey) return;
       if (isMobileViewport() && state.mobileMode === 'stream') {
-        state.anchorDateKey = addDays(state.anchorDateKey, 14);
+        state.anchorDateKey = addDays(state.anchorDateKey, 7);
       } else {
         const dt = parseIsoDate(state.anchorDateKey);
         state.anchorDateKey = toIsoDate(new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + 1, 1)));
@@ -1185,6 +1449,7 @@
       if (prefs.mobileMode === 'month' || prefs.mobileMode === 'stream') state.mobileMode = prefs.mobileMode;
     } catch (e) {}
 
+    updateUndoButton();
     render();
     loadData();
   </script>
