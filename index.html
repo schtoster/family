@@ -1171,8 +1171,9 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbxN0aXo9329SNjogJatN83EkP0kYa70f9fBmqpN-PtqZyyy3jbbNBTiLlPgTqGHS4SK/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxpPz9ekwmSdQyaH_unHWR1rR7_681j7U9Jg0ymh9y6niMKKtsYfblE8WHiLo0eH-7E/exec';
     const STORAGE_KEY = 'come_planning_prefs_v8';
+    const DATA_CACHE_KEY = 'come_planning_cache_v1';
 
     const state = {
       theme: 'dark',
@@ -1180,6 +1181,7 @@
       isLoading: true,
       days: [],
       byDateKey: new Map(),
+      loadedWindows: [],
       anchorDateKey: '',
       weekStreamWeeksCount: 14,
       editingRowIndex: null,
@@ -1222,6 +1224,39 @@
         if (prefs.theme === 'light' || prefs.theme === 'dark') state.theme = prefs.theme;
         if (['day', 'week', 'month'].includes(prefs.mobileMode)) state.mobileMode = prefs.mobileMode;
       } catch (e) {}
+    }
+
+    function saveDaysCache() {
+      try {
+        localStorage.setItem(DATA_CACHE_KEY, JSON.stringify({
+          savedAt: Date.now(),
+          days: state.days
+        }));
+      } catch (e) {}
+    }
+
+    function restoreDaysCache() {
+      try {
+        const raw = localStorage.getItem(DATA_CACHE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.days) || !parsed.days.length) return false;
+        mergeDays(parsed.days);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function mergeDays(incomingDays) {
+      (incomingDays || []).forEach(d => {
+        if (d && d.dateKey) {
+          state.byDateKey.set(d.dateKey, d);
+        }
+      });
+      state.days = Array.from(state.byDateKey.values()).sort((a, b) =>
+        String(a.dateKey || '').localeCompare(String(b.dateKey || ''))
+      );
     }
 
     function applyThemeAndMode() {
@@ -1307,6 +1342,20 @@
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
+    function getWindowBounds(anchorKey, monthsBefore = 1, monthsAfter = 2) {
+      const dt = parseIsoDate(anchorKey || getTodayIso());
+      const start = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() - monthsBefore, 1));
+      const end = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + monthsAfter + 1, 0));
+      return { start: toIsoDate(start), end: toIsoDate(end) };
+    }
+
+    function isMonthCoveredByLoadedWindows(anchorKey) {
+      const dt = parseIsoDate(anchorKey);
+      const monthStart = toIsoDate(new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth(), 1)));
+      const monthEnd = toIsoDate(new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + 1, 0)));
+      return state.loadedWindows.some(w => w.start <= monthStart && w.end >= monthEnd);
+    }
+
     function formatFrenchMonthTitle(dateKey) {
       const dt = parseIsoDate(dateKey);
       const label = dt.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -1326,25 +1375,50 @@
       state.weekStreamWeeksCount = 14;
     }
 
-    function loadData() {
-      state.isLoading = true;
-      render({ resetScroll: true });
-      apiGet({ action: 'data' })
+    function loadData({ forceFull = false, targetAnchor = '' } = {}) {
+      const hadCache = restoreDaysCache();
+      if (!state.anchorDateKey) {
+        state.anchorDateKey = targetAnchor || getTodayIso();
+      }
+
+      if (hadCache && !forceFull && !targetAnchor) {
+        state.isLoading = false;
+        render({ resetScroll: true });
+      } else if (!state.days.length) {
+        state.isLoading = true;
+        render({ resetScroll: true });
+      }
+
+      const baseKey = targetAnchor || state.anchorDateKey || getTodayIso();
+      const bounds = forceFull ? null : getWindowBounds(baseKey, 1, 2);
+      const params = bounds
+        ? { action: 'data', start: bounds.start, end: bounds.end }
+        : { action: 'data' };
+
+      apiGet(params)
         .then(data => {
-          state.days = data.days || [];
-          state.byDateKey.clear();
-          state.days.forEach(d => {
-            if (d.dateKey) state.byDateKey.set(d.dateKey, d);
-          });
-          if (!state.anchorDateKey) initDefaultAnchor();
+          const incoming = data.days || [];
+          if (forceFull) {
+            state.byDateKey.clear();
+            state.loadedWindows = [{ start: '0000-01-01', end: '9999-12-31' }];
+          } else if (bounds) {
+            state.loadedWindows.push(bounds);
+          }
+          mergeDays(incoming);
+          saveDaysCache();
+          if (!targetAnchor && !hadCache) initDefaultAnchor();
           state.isLoading = false;
-          render({ resetScroll: true });
+          render({ resetScroll: !hadCache });
         })
         .catch(err => {
           state.isLoading = false;
-          document.getElementById('periodTitle').textContent = 'Erreur de chargement';
-          document.getElementById('calendarContainer').innerHTML =
-            `<div class="state-box">Erreur de chargement : ${escapeHtml(err.message || err)}</div>`;
+          if (!state.days.length) {
+            document.getElementById('periodTitle').textContent = 'Erreur de chargement';
+            document.getElementById('calendarContainer').innerHTML =
+              `<div class="state-box">Erreur de chargement : ${escapeHtml(err.message || err)}</div>`;
+          } else {
+            showToast('Synchro différée : ' + (err.message || err));
+          }
         });
     }
 
@@ -1550,6 +1624,7 @@
       const nextLoc = item.location === 'Lamb.' ? 'Tourc.' : 'Lamb.';
       pushHistory([item]);
       item.location = nextLoc;
+      saveDaysCache();
       render();
       showToast(`${item.dateLabel || item.dateKey} → ${formatLocationLabel(nextLoc)}`);
 
@@ -1559,7 +1634,7 @@
         location: nextLoc
       }).catch(err => {
         showToast('Erreur sauvegarde : ' + (err.message || err));
-        loadData();
+        loadData({ forceFull: true });
       });
     }
 
@@ -1604,6 +1679,7 @@
       pushHistory([item]);
       item.notes = nextNotes;
       item.code = nextCode;
+      saveDaysCache();
       closeNoteModal();
       render();
       showToast('Notes enregistrées');
@@ -1624,7 +1700,7 @@
         })
       ]).catch(err => {
         showToast('Erreur sauvegarde : ' + (err.message || err));
-        loadData();
+        loadData({ forceFull: true });
       });
     }
 
@@ -1662,7 +1738,7 @@
 
       const targets = state.days.filter(d => d.dateKey && d.dateKey >= startDate && d.dateKey <= endDate);
       if (!targets.length) {
-        showToast('Aucun jour sur cette période');
+        showToast('Aucun jour chargé sur cette période');
         return;
       }
 
@@ -1673,6 +1749,7 @@
         });
       });
 
+      saveDaysCache();
       closeBulkModal();
       render();
       showToast(`${targets.length} jour(s) mis à jour`);
@@ -1686,7 +1763,7 @@
         come: item.notes.come
       }))).catch(err => {
         showToast('Erreur sauvegarde : ' + (err.message || err));
-        loadData();
+        loadData({ forceFull: true });
       });
     }
 
@@ -1704,6 +1781,7 @@
         }
       });
 
+      saveDaysCache();
       render();
       showToast('Modification annulée');
 
@@ -1720,7 +1798,7 @@
         })
       ]))).catch(err => {
         showToast('Erreur annulation : ' + (err.message || err));
-        loadData();
+        loadData({ forceFull: true });
       });
     }
 
@@ -1728,8 +1806,13 @@
       const anchor = state.anchorDateKey || getTodayIso();
       const dt = parseIsoDate(anchor);
       const next = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + deltaMonths, 1));
-      state.anchorDateKey = toIsoDate(next);
+      const nextKey = toIsoDate(next);
+      state.anchorDateKey = nextKey;
       render({ resetScroll: true });
+
+      if (!isMonthCoveredByLoadedWindows(nextKey)) {
+        loadData({ targetAnchor: nextKey });
+      }
     }
 
     /* =====================================================================
@@ -1897,6 +1980,9 @@
     document.getElementById('todayBtn').addEventListener('click', () => {
       initDefaultAnchor();
       render({ resetScroll: true });
+      if (!isMonthCoveredByLoadedWindows(state.anchorDateKey)) {
+        loadData({ targetAnchor: state.anchorDateKey });
+      }
     });
 
     document.getElementById('prevBtn').addEventListener('click', () => shiftMonth(-1));
@@ -1928,5 +2014,6 @@
     applyThemeAndMode();
     loadData();
   </script>
+  
 </body>
 </html>
